@@ -75,7 +75,10 @@ if (URL_WEB) {
   }
   if (URL_WEB.startsWith('https://')) {
     const r = await pide(URL_WEB.replace('https://', 'http://') + '/');
-    if (!(r.status >= 300 && r.status < 400 && /^https:/.test(r.headers.get('location') || ''))) mal('http:// no redirige a https://');
+    // GitHub Pages solo redirige la raíz del dominio; en una carpeta de proyecto lo hace js/marco.js (se comprueba que se sirve)
+    const redirige = r.status >= 300 && r.status < 400 && /^https:/.test(r.headers.get('location') || '');
+    const marco = redirige ? '' : await (await pide(`${URL_WEB}/js/marco.js`)).text();
+    if (!redirige && !/location\.protocol === 'http:'[\s\S]*location\.replace\('https:\/\//.test(marco)) mal('http:// no redirige a https:// (ni el servidor ni js/marco.js)');
   }
 }
 
