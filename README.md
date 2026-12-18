@@ -7,12 +7,14 @@ poco de JavaScript. Publicada en https://impactwere.com/attrezzos-web/ (GitHub P
 ## Qué tiene
 
 - Portada con el nombre, el teléfono y un cartel de «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid.
-- El salón (galería), horario con el día de hoy marcado, la valoración de Google (4,6 con 88 reseñas, con enlace a sus reseñas,
+- Cinta con los datos del salón que se desplaza, galería de cinco ilustraciones, «Pedir cita» en tres pasos (llamar, contarlo, venir),
+  horario con el día de hoy marcado y un cartel colgante de «Abierto / Cerrado», la valoración de Google (4,6 con 88 reseñas, con enlace a sus reseñas,
   fecha de consulta y aviso de que no las comprobamos; ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la
   fachada, «Cómo llegar» y un **plano** que se ve al entrar y, al pulsarlo, abre su ficha en Google Maps en otra pestaña).
 - En el pie, «Sobre esta página» (`#esta-pagina`): quién la publica, de dónde salen los datos, que no usa cookies, el único
   contacto con terceros (los enlaces a Google Maps, solo si se pulsan), origen de imágenes, plano y letras, y la fecha.
 - En el móvil, barra fija abajo: Llamar · Horario · Cómo llegar.
+- Movimiento (sello giratorio de la portada, cinta y cartel): se para entero si el visitante pide «reducir movimiento».
 
 Todos los datos salen de su ficha de Google. **No hay** servicios, precios, nombres del equipo, redes ni WhatsApp: no se tienen.
 
@@ -33,17 +35,24 @@ Cuando el cliente mande sus fotos:
 
 | Archivo actual | Dónde sale | Foto que pedir | Formato recomendado |
 |---|---|---|---|
-| `assets/img/portada.svg` | Portada (arco grande) y tercera foto de la galería («Tu sitio») | Un puesto del salón: espejo y sillón | Vertical 4:5, 1000 × 1250 |
-| `assets/img/tijeras.svg` | Galería, foto grande («El oficio») | Las manos trabajando, o herramientas | Horizontal 4:3, 1200 × 900 |
+| `assets/img/portada.svg` | Portada (arco grande) | Un puesto del salón: espejo y sillón | Vertical 4:5, 1000 × 1250 |
+| `assets/img/secador.svg` | Portada (tarjeta pequeña) y galería («El secado») | Secador y cepillos, o un peinado terminado | Horizontal 4:3, 1200 × 900 |
+| `assets/img/lavacabezas.svg` | Galería, foto alta («El lavado») | El lavacabezas | Vertical 4:5, 1000 × 1250 |
+| `assets/img/tijeras.svg` | Galería, foto ancha («El oficio») | Las manos trabajando, o herramientas | Horizontal 4:3, 1200 × 900 |
 | `assets/img/color.svg` | Galería («El color») | Un trabajo de color o peinado (con permiso de quien sale) | Horizontal 4:3, 1200 × 900 |
+| `assets/img/estanteria.svg` | Galería, foto ancha («Los detalles») | Estantería o mostrador (sin marcas de productos a la vista) | Horizontal 4:3, 1200 × 900 |
 | `assets/img/fachada.svg` | Dónde estamos | La fachada de día | Horizontal 3:2, 1200 × 800 |
+
+En la galería, las fotos altas y anchas se recortan para llenar su hueco: si una sale mal encuadrada, ajustar
+`object-position` en `css/sitio.css` (`.galeria .g-alta img`). Si cambia la de la portada, rehacer la imagen para compartir
+con `CHROME=<chrome.exe> node pruebas/imagenes.mjs`.
 
 Pasos:
 
 1. Convertir cada foto a WebP de calidad 80 y menos de 250 KB, por ejemplo `assets/img/portada.webp`
    (con Pillow: `Image.open(f).convert("RGB").resize((1000, 1250)).save("portada.webp", quality=80)`).
 2. En `index.html`, cambiar en su `<img>` el `src` (de `.svg` a `.webp`), el `width`/`height` si cambian las medidas y el `alt`
-   (que describa la foto real). Las cuatro rutas están en `index.html` y en ningún sitio más.
+   (que describa la foto real). Todas las rutas están en `index.html` y en ningún sitio más (la portada, también en el `preload` de la cabecera).
 3. Quitar «Imágenes ilustrativas…» (`.nota-fotos` en «El salón») y la frase del pie que dice lo mismo, y cambiar en
    «Sobre esta página» el párrafo de imágenes (de quién son las fotos) y la fecha de «Última actualización».
 4. Borrar los `.svg` que ya no se usen, pasar las pruebas y hacer commit y push.

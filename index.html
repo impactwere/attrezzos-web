@@ -75,11 +75,31 @@
           <b>4,6 en Google</b><span>88 reseñas</span>
         </a>
       </div>
-      <figure class="portada-foto">
-        <img src="assets/img/portada.svg" alt="Ilustración de un rincón de peluquería: espejo redondo con marco dorado, lámpara colgante y sillón de cuero rojo" width="1000" height="1250" fetchpriority="high">
-      </figure>
+      <div class="portada-arte">
+        <figure class="portada-foto">
+          <img src="assets/img/portada.svg" alt="Ilustración de un rincón de peluquería: espejo redondo con marco dorado, lámpara colgante y sillón de cuero rojo" width="1000" height="1250" fetchpriority="high">
+        </figure>
+        <figure class="portada-mini">
+          <img src="assets/img/secador.svg" alt="" width="1200" height="900" loading="lazy">
+        </figure>
+        <span class="sello" aria-hidden="true">
+          <svg class="sello-giro" viewBox="0 0 200 200">
+            <defs><path id="sello-circulo" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+            <circle cx="100" cy="100" r="98" class="sello-fondo"/>
+            <text class="sello-txt" textLength="462"><textPath href="#sello-circulo">Peluquería · Guadalajara · Attrezzo'S · </textPath></text>
+          </svg>
+          <svg class="sello-tijeras" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3.2"/><circle cx="18" cy="18" r="3.2"/><path d="M8.3 15.8 19 3M15.7 15.8 5 3"/></svg>
+        </span>
+      </div>
     </div>
   </section>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-in">
+      <span>Peluquería en Guadalajara</span><i></i><span>C. de Jorge Luis Borges, 16</span><i></i><span>De lunes a sábado</span><i></i><span>Cita al 949 20 21 68</span><i></i>
+      <span>Peluquería en Guadalajara</span><i></i><span>C. de Jorge Luis Borges, 16</span><i></i><span>De lunes a sábado</span><i></i><span>Cita al 949 20 21 68</span><i></i>
+    </div>
+  </div>
 
   <section class="seccion salon" id="salon" aria-labelledby="t-salon">
     <div class="wrap">
@@ -91,26 +111,64 @@
         <p class="sec-txt">Un corte de siempre o un cambio de look: llámanos, cuéntanos qué tienes en mente y te damos hora.</p>
       </div>
       <div class="galeria">
-        <figure class="g-grande">
+        <figure class="g-alta">
+          <img src="assets/img/lavacabezas.svg" alt="Ilustración de un lavacabezas negro con grifo dorado y un sillón rojo reclinado, con toallas dobladas en una balda" width="1000" height="1250" loading="lazy">
+          <figcaption>El lavado</figcaption>
+        </figure>
+        <figure class="g-ancha">
           <img src="assets/img/tijeras.svg" alt="Ilustración de unas tijeras de peluquería abiertas y un peine sobre la encimera" width="1200" height="900" loading="lazy">
           <figcaption>El oficio</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/secador.svg" alt="Ilustración de un secador negro, un cepillo redondo y unas pinzas sobre una encimera de mármol" width="1200" height="900" loading="lazy">
+          <figcaption>El secado</figcaption>
         </figure>
         <figure>
           <img src="assets/img/color.svg" alt="Ilustración abstracta de mechones de pelo en tonos cobre, castaño y rubio" width="1200" height="900" loading="lazy">
           <figcaption>El color</figcaption>
         </figure>
-        <figure>
-          <img src="assets/img/portada.svg" alt="Ilustración del sillón y el espejo del salón" width="1000" height="1250" loading="lazy" class="recorte">
-          <figcaption>Tu sitio</figcaption>
+        <figure class="g-ancha">
+          <img src="assets/img/estanteria.svg" alt="Ilustración de una estantería con frascos sin etiqueta, peines, un espejo de mano, toallas y una planta" width="1200" height="900" loading="lazy">
+          <figcaption>Los detalles</figcaption>
         </figure>
       </div>
       <p class="nota-fotos">Imágenes ilustrativas de la propuesta: se cambiarán por fotos del salón.</p>
     </div>
   </section>
 
+  <section class="seccion cita" id="cita" aria-labelledby="t-cita">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <p class="ceja">Pedir cita</p>
+          <h2 id="t-cita">Pedir hora es <em>así de fácil</em></h2>
+        </div>
+        <p class="sec-txt">Sin aplicaciones ni registros: una llamada y listo.</p>
+      </div>
+      <ol class="pasos">
+        <li>
+          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></span>
+          <h3>Llama al salón</h3>
+          <p>Al <a href="tel:+34949202168">949 20 21 68</a>, cuando esté abierto (mira el horario).</p>
+        </li>
+        <li>
+          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h3>Cuéntanos qué quieres</h3>
+          <p>Lo que tengas en mente, aunque sea una foto en el móvil: lo hablamos y te damos hora.</p>
+        </li>
+        <li>
+          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span>
+          <h3>Ven al salón</h3>
+          <p>C. de Jorge Luis Borges, 16, en la calle de los soportales de ladrillo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <section class="seccion horario" id="horario" aria-labelledby="t-horario">
     <div class="wrap horario-in">
-      <div>
+      <div class="horario-txt">
+        <div class="cartel" id="cartel" aria-hidden="true" hidden><span class="cartel-placa" id="cartelTxt">Abierto</span></div>
         <p class="ceja">Horario</p>
         <h2 id="t-horario">Cuándo <em>estamos</em></h2>
         <p class="sec-txt">Mañanas y tardes de lunes a viernes, y el sábado por la mañana. Los festivos, mejor llama antes de venir.</p>
@@ -150,7 +208,13 @@
         <p class="ceja">Dónde estamos</p>
         <h2 id="t-donde">C. de Jorge Luis Borges, <em>16</em></h2>
         <p class="direccion">19004 Guadalajara</p>
-        <p class="sec-txt">Busca el local de esquina oscuro, con persiana metálica y el rótulo «Peluquería», en la calle de los soportales de ladrillo rojo.</p>
+        <p class="sec-txt">Así reconocerás el local:</p>
+        <ul class="pistas">
+          <li>Local de esquina, de color oscuro</li>
+          <li>Persiana metálica</li>
+          <li>Rótulo «Peluquería»</li>
+          <li>Soportales de ladrillo rojo</li>
+        </ul>
         <div class="acciones">
           <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
           <a class="btn btn-linea" href="tel:+34949202168">949 20 21 68</a>
@@ -173,8 +237,21 @@
 
 <footer class="pie">
   <div class="wrap pie-in">
-    <p class="logo">Attrezzo<em>'S</em></p>
-    <p>Peluquería · C. de Jorge Luis Borges, 16 · 19004 Guadalajara · <a href="tel:+34949202168">949 20 21 68</a></p>
+    <div class="pie-cols">
+      <div>
+        <p class="logo">Attrezzo<em>'S</em></p>
+        <p class="pie-lema">Peluquería en Guadalajara.</p>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Visítanos</h2>
+        <p>C. de Jorge Luis Borges, 16<br>19004 Guadalajara</p>
+        <p><a href="tel:+34949202168">949 20 21 68</a></p>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Horario</h2>
+        <p>Lunes a jueves: 10:00–14:00 y 15:30–20:00<br>Viernes: 9:30–14:00 y 15:30–20:00<br>Sábado: 9:00–13:30 · Domingo: cerrado</p>
+      </div>
+    </div>
     <p class="pie-legal">Propuesta de web de ImpactWere para Attrezzo'S. No es la web oficial del salón. Imágenes ilustrativas hechas para la propuesta. · <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Cookies</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a> · <a href="#esta-pagina">Sobre esta página</a></p>
     <details class="pie-detalle" id="esta-pagina">
       <summary>Sobre esta página: datos, cookies e imágenes</summary>

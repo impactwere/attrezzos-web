@@ -46,6 +46,8 @@
     var ahora = ahoraEnMadrid(), e = estado(ahora);
     var caja = document.getElementById('estado'), txt = document.getElementById('estadoTxt');
     if (caja && txt) { txt.textContent = e.texto; caja.classList.toggle('abierto', e.abierto); caja.hidden = false; }
+    var cartel = document.getElementById('cartel'), cartelTxt = document.getElementById('cartelTxt');
+    if (cartel && cartelTxt) { cartelTxt.textContent = e.abierto ? 'Abierto' : 'Cerrado'; cartel.classList.toggle('abierto', e.abierto); cartel.hidden = false; }
     var filas = document.querySelectorAll('#tablaHorario tr[data-dia]');
     for (var i = 0; i < filas.length; i++) {
       var hoy = +filas[i].getAttribute('data-dia') === ahora.dia;
