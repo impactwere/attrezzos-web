@@ -7,11 +7,22 @@ poco de JavaScript. Publicada en https://impactwere.com/attrezzos-web/ (GitHub P
 ## Qué tiene
 
 - Portada con el nombre, el teléfono y un cartel de «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid.
-- El salón (galería), horario con el día de hoy marcado, la valoración de Google (4,6 con 88 reseñas, con enlace a sus reseñas;
-  ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la fachada, «Cómo llegar» y mapa a demanda).
+- El salón (galería), horario con el día de hoy marcado, la valoración de Google (4,6 con 88 reseñas, con enlace a sus reseñas,
+  fecha de consulta y aviso de que no las comprobamos; ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la
+  fachada, «Cómo llegar», un **plano fijo** que se ve al entrar y el mapa interactivo de Google solo si se pide).
+- En el pie, «Sobre esta página» (`#esta-pagina`): quién la publica, de dónde salen los datos, que no usa cookies, el único
+  tercero (el mapa de Google, a demanda y con «Quitar el mapa de Google»), origen de imágenes, plano y letras, y la fecha.
 - En el móvil, barra fija abajo: Llamar · Horario · Cómo llegar.
 
 Todos los datos salen de su ficha de Google. **No hay** servicios, precios, nombres del equipo, redes ni WhatsApp: no se tienen.
+
+## El plano (mapa que se ve sin cargar Google)
+
+`assets/img/mapa.webp` (1200 × 720) es una imagen fija de OpenStreetMap (licencia ODbL: la atribución tiene que seguir en el
+pie del plano) guardada en la web, así que no se carga nada de terceros al verla. Está centrada en las coordenadas que da Google
+para el local (40,6296875, −3,1815648; OpenStreetMap no tiene el número 16) y el marcador de `.mapa-pin` está en el centro
+exacto: si se cambia la imagen, el local tiene que quedar en el centro. El mapa interactivo de Google no puede salir directamente:
+manda la IP del visitante a Google y puede poner sus cookies, y eso necesita permiso antes (LSSI art. 22.2; rúbrica 1.4 y 5).
 
 ## Cambiar las imágenes por las fotos del salón
 
@@ -31,10 +42,13 @@ Pasos:
    (con Pillow: `Image.open(f).convert("RGB").resize((1000, 1250)).save("portada.webp", quality=80)`).
 2. En `index.html`, cambiar en su `<img>` el `src` (de `.svg` a `.webp`), el `width`/`height` si cambian las medidas y el `alt`
    (que describa la foto real). Las cuatro rutas están en `index.html` y en ningún sitio más.
-3. Quitar «Imágenes ilustrativas…» (`.nota-fotos` en «El salón») y la frase del pie que dice lo mismo.
+3. Quitar «Imágenes ilustrativas…» (`.nota-fotos` en «El salón») y la frase del pie que dice lo mismo, y cambiar en
+   «Sobre esta página» el párrafo de imágenes (de quién son las fotos) y la fecha de «Última actualización».
 4. Borrar los `.svg` que ya no se usen, pasar las pruebas y hacer commit y push.
 
-Si en una foto sale alguien reconocible, hace falta su permiso por escrito (lo guarda el cliente).
+Antes de subirlas: que el cliente declare por escrito que las fotos son suyas (o tiene licencia) y, si sale alguien
+reconocible, el permiso por escrito de esa persona (rúbrica 1.5; modelo en `../Contrato_y_documentación/`). Nada de fotos
+sacadas de Google o de otras webs, ni con marcas de productos sin permiso del fabricante.
 
 ## Cambiar otros datos
 
@@ -47,7 +61,8 @@ Si en una foto sale alguien reconocible, hace falta su permiso por escrito (lo g
 ## Lo legal (propuesta publicada en nuestro dominio)
 
 `noindex, nofollow`; aviso de propuesta arriba y en el pie; enlaces a privacidad, cookies y aviso legal de impactwere.com;
-letras propias (nada se carga de Google); mapa de Google solo si se pulsa «Ver el mapa»; política de seguridad (CSP) que solo
+letras propias con su licencia (`fuentes-web/OFL.txt`); plano propio y mapa de Google solo si se pulsa (y se puede quitar);
+sin cookies ni almacenamiento; política de seguridad (CSP) que solo
 deja cargar lo de la propia web (y el marco del mapa de Google); protección contra marcos ajenos (`js/marco.js`). Por la CSP,
 nada de `<script>` ni `style="…"` en línea. La rúbrica rellena está en `../Contrato_y_documentación/`.
 

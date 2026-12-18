@@ -26,6 +26,8 @@ for (const f of paginas) {
   if (!/name="robots" content="noindex/.test(h)) mal(`${f}: una propuesta lleva noindex`);
   for (const ancla of ['privacidad', 'cookies', 'aviso']) if (!h.includes(`https://impactwere.com/legal.html#${ancla}`)) mal(`${f}: falta el enlace a impactwere.com/legal.html#${ancla}`);
   if (!/Propuesta de web de <strong>ImpactWere<\/strong>/.test(h)) mal(`${f}: falta el aviso de propuesta de ImpactWere arriba`);
+  if (/mapa\.webp/.test(h) && !/openstreetmap\.org\/copyright/.test(h)) mal(`${f}: el plano de OpenStreetMap necesita su atribución (ODbL)`);
+  if (/fuentes-web\//.test(h) && !fs.existsSync(path.join(RAIZ, 'fuentes-web', 'OFL.txt'))) mal(`${f}: falta fuentes-web/OFL.txt (licencia de las letras)`);
   if (/<iframe/i.test(h)) mal(`${f}: hay un iframe en la página (el mapa solo se carga si se pulsa «Ver el mapa»)`);
   if (/\sstyle="/i.test(h) || /<script>(?!\s*$)/i.test(h)) mal(`${f}: estilo o script en línea (la CSP solo deja los de la propia web)`);
   for (const m of h.matchAll(/<script\b[^>]*\bsrc="(https?:[^"]+)"/gi)) if (!HOSTS_PERMITIDOS.test(m[1])) mal(`${f}: script de fuera: ${m[1]}`);
