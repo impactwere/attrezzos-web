@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll): lo interno no se publica.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - pruebas
