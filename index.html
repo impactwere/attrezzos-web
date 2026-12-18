@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script src="js/marco.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -146,17 +146,14 @@
       <figure class="donde-foto">
         <img src="assets/img/fachada.svg" alt="Ilustración de la fachada: local de esquina oscuro con persiana metálica y rótulo de peluquería junto a unos soportales de ladrillo rojo" width="1200" height="800" loading="lazy">
       </figure>
-      <div class="mapa" id="mapa">
-        <figure class="mapa-fijo">
-          <img src="assets/img/mapa.webp" alt="Plano de la zona: Attrezzo'S está en la calle de Jorge Luis Borges, 16, entre la calle de Pablo Neruda y la avenida del Ejército, cerca de la autovía A-2" width="1200" height="720" loading="lazy">
+      <figure class="mapa" id="mapa">
+        <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" aria-label="Abrir Attrezzo'S en Google Maps (se abre en otra pestaña)">
+          <img src="assets/img/mapa.webp" alt="" width="1200" height="720" loading="lazy">
           <span class="mapa-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><b>Attrezzo'S</b></span>
-          <figcaption>Plano: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL). Imagen guardada en esta web: verla no envía nada a nadie.</figcaption>
-        </figure>
-        <div class="mapa-consent" data-mapa="https://www.google.com/maps?q=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara&amp;output=embed" data-titulo="Mapa interactivo de Google: Attrezzo'S, C. de Jorge Luis Borges 16, Guadalajara">
-          <p>¿Prefieres moverte por el mapa? El mapa interactivo lo muestra Google, que puede guardar cookies y conocer tu IP. Solo se carga si lo pides, y puedes quitarlo cuando quieras.</p>
-          <button type="button" class="btn btn-claro" data-ver-mapa>Ver el mapa interactivo de Google</button>
-        </div>
-      </div>
+          <span class="mapa-abrir" aria-hidden="true">Abrir en Google Maps <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <figcaption>Plano de la zona: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL). Al pulsarlo se abre Google Maps en otra pestaña.</figcaption>
+      </figure>
     </div>
   </section>
 </main>
@@ -174,10 +171,9 @@
         <h2 class="pie-titulo">Tus datos</h2>
         <p>Esta página no tiene formularios ni te pide ningún dato. Los botones de llamar abren el teléfono de tu móvil: la llamada es entre tú y el salón.</p>
         <h2 class="pie-titulo">Cookies y lo que se carga</h2>
-        <p>Esta página no usa cookies ni guarda nada en tu navegador. Todo lo que carga (textos, letras, imágenes y el plano) está en el propio servidor de impactwere.com. Solo hay un servicio de otra empresa, y únicamente si tú lo pides:</p>
+        <p>Esta página no usa cookies ni guarda nada en tu navegador. Todo lo que carga (textos, letras, imágenes y el plano) está en el propio servidor de impactwere.com: abrirla no envía nada a otras empresas.</p>
         <ul>
-          <li><strong>Mapa interactivo de Google</strong> (Google Ireland Ltd.): se carga al pulsar «Ver el mapa interactivo de Google». Desde ese momento Google recibe tu IP y puede guardar sus cookies, según su <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener noreferrer">política de cookies</a>. No se recuerda tu elección: en cada visita se vuelve a preguntar, y con «Quitar el mapa de Google» lo cierras.</li>
-          <li><strong>Enlaces a Google Maps</strong> («Cómo llegar», «Leer las reseñas»): abren Google en otra pestaña solo si los pulsas.</li>
+          <li><strong>Enlaces a Google Maps</strong> (el plano, «Cómo llegar» y «Leer las reseñas»): abren Google Maps en otra pestaña solo si los pulsas. Desde ahí se aplican las condiciones y la <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener noreferrer">política de cookies</a> de Google.</li>
         </ul>
         <p>Más detalle en la <a href="https://impactwere.com/legal.html#privacidad">política de privacidad</a> y la <a href="https://impactwere.com/legal.html#cookies">política de cookies</a> de ImpactWere.</p>
         <h2 class="pie-titulo">Imágenes, plano y letras</h2>

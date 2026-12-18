@@ -9,20 +9,22 @@ poco de JavaScript. Publicada en https://impactwere.com/attrezzos-web/ (GitHub P
 - Portada con el nombre, el teléfono y un cartel de «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid.
 - El salón (galería), horario con el día de hoy marcado, la valoración de Google (4,6 con 88 reseñas, con enlace a sus reseñas,
   fecha de consulta y aviso de que no las comprobamos; ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la
-  fachada, «Cómo llegar», un **plano fijo** que se ve al entrar y el mapa interactivo de Google solo si se pide).
+  fachada, «Cómo llegar» y un **plano** que se ve al entrar y, al pulsarlo, abre su ficha en Google Maps en otra pestaña).
 - En el pie, «Sobre esta página» (`#esta-pagina`): quién la publica, de dónde salen los datos, que no usa cookies, el único
-  tercero (el mapa de Google, a demanda y con «Quitar el mapa de Google»), origen de imágenes, plano y letras, y la fecha.
+  contacto con terceros (los enlaces a Google Maps, solo si se pulsan), origen de imágenes, plano y letras, y la fecha.
 - En el móvil, barra fija abajo: Llamar · Horario · Cómo llegar.
 
 Todos los datos salen de su ficha de Google. **No hay** servicios, precios, nombres del equipo, redes ni WhatsApp: no se tienen.
 
 ## El plano (mapa que se ve sin cargar Google)
 
-`assets/img/mapa.webp` (1200 × 720) es una imagen fija de OpenStreetMap (licencia ODbL: la atribución tiene que seguir en el
-pie del plano) guardada en la web, así que no se carga nada de terceros al verla. Está centrada en las coordenadas que da Google
-para el local (40,6296875, −3,1815648; OpenStreetMap no tiene el número 16) y el marcador de `.mapa-pin` está en el centro
-exacto: si se cambia la imagen, el local tiene que quedar en el centro. El mapa interactivo de Google no puede salir directamente:
-manda la IP del visitante a Google y puede poner sus cookies, y eso necesita permiso antes (LSSI art. 22.2; rúbrica 1.4 y 5).
+`assets/img/mapa.webp` (1200 × 720) es una imagen fija de OpenStreetMap (licencia ODbL: la atribución tiene que seguir bajo el
+plano) guardada en la web, envuelta en un enlace (`.mapa-enlace`) a la ficha del salón en Google Maps, que se abre en otra
+pestaña. Así se ve un mapa nada más llegar y no se carga nada de Google hasta que la persona pulsa. Está centrada en las
+coordenadas que da Google para el local (40,6296875, −3,1815648; OpenStreetMap no tiene el número 16) y la punta del marcador
+`.mapa-pin` está en el centro exacto: si se cambia la imagen, el local tiene que quedar en el centro. No se incrusta el mapa de
+Google en la página: mandaría la IP del visitante a Google y pondría sus cookies sin permiso previo (LSSI art. 22.2; rúbrica 1.4
+y 5). Por eso la CSP lleva `frame-src 'none'`.
 
 ## Cambiar las imágenes por las fotos del salón
 
@@ -61,9 +63,9 @@ sacadas de Google o de otras webs, ni con marcas de productos sin permiso del fa
 ## Lo legal (propuesta publicada en nuestro dominio)
 
 `noindex, nofollow`; aviso de propuesta arriba y en el pie; enlaces a privacidad, cookies y aviso legal de impactwere.com;
-letras propias con su licencia (`fuentes-web/OFL.txt`); plano propio y mapa de Google solo si se pulsa (y se puede quitar);
+letras propias con su licencia (`fuentes-web/OFL.txt`); plano propio que enlaza a Google Maps (nada de Google incrustado);
 sin cookies ni almacenamiento; política de seguridad (CSP) que solo
-deja cargar lo de la propia web (y el marco del mapa de Google); protección contra marcos ajenos (`js/marco.js`). Por la CSP,
+deja cargar lo de la propia web; protección contra marcos ajenos (`js/marco.js`). Por la CSP,
 nada de `<script>` ni `style="…"` en línea. La rúbrica rellena está en `../Contrato_y_documentación/`.
 
 ## Comprobaciones

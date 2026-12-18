@@ -83,23 +83,22 @@ const PERSONAS = {
     await p.close();
   }],
   // ---------------------------------------------------------------------------------------------
-  mapa: ['Ana quiere ver dónde está: ve el plano al momento y el mapa de Google solo si lo pide (y lo puede quitar)', async (b) => {
+  mapa: ['Ana quiere ver dónde está: ve el plano al momento y, al pulsarlo, se le abre Google Maps', async (b) => {
     const p = await pestana(b, { ancho: 390, alto: 844 });
     await abre(p);
     await p.evaluate(() => document.getElementById('donde').scrollIntoView({ behavior: 'instant' })); await espera(700);
     ok(!p.fuera.some((u) => /google/.test(u)), 'al bajar hasta «Dónde estamos» no se ha pedido nada a Google', p.fuera.join(' | '));
-    ok(!(await p.$('iframe')), 'no hay mapa de Google cargado todavía');
-    ok(await seVe(p, '.mapa-fijo img') && await p.$eval('.mapa-fijo img', (i) => i.complete && i.naturalWidth === 1200), 've el plano de la zona nada más llegar (imagen de la propia web)');
-    ok(await seVe(p, '.mapa-pin'), 'el plano marca dónde está el salón');
-    ok(await p.evaluate(() => { const i = document.querySelector('.mapa-fijo img').getBoundingClientRect(), pin = document.querySelector('.mapa-pin').getBoundingClientRect(); return Math.abs((pin.left + pin.right) / 2 - (i.left + i.right) / 2) < 2 && Math.abs(pin.bottom - (i.top + i.bottom) / 2) < 3; }), 'la punta del marcador cae en el centro del plano (las coordenadas del local)');
-    ok(/OpenStreetMap/.test(await p.$eval('.mapa-fijo figcaption', (e) => e.textContent)), 'el plano cita a OpenStreetMap (licencia ODbL)');
-    ok(/cookies/.test(await p.$eval('.mapa-consent', (e) => e.textContent)), 'el aviso explica que Google puede guardar cookies');
-    await toca(p, '[data-ver-mapa]'); await espera(800);
-    const src = await p.$eval('iframe', (f) => f.getAttribute('src')).catch(() => '');
-    ok(/^https:\/\/www\.google\.com\/maps\?q=Calle%20de%20Jorge%20Luis%20Borges%2016/.test(src), 'al pulsar «Ver el mapa» aparece el mapa de su dirección', src);
-    ok(await p.$eval('iframe', (f) => !!f.title), 'el mapa tiene título para los lectores de pantalla');
-    await toca(p, '[data-quitar-mapa]'); await espera(300);
-    ok(!(await p.$('iframe')) && await seVe(p, '[data-ver-mapa]'), '«Quitar el mapa de Google» lo cierra y vuelve a preguntar');
+    ok(!(await p.$('iframe')), 'no hay ningún mapa incrustado');
+    await p.evaluate(() => document.getElementById('mapa').scrollIntoView({ block: 'center', behavior: 'instant' })); await espera(500);
+    ok(await seVe(p, '.mapa-enlace img') && await p.$eval('.mapa-enlace img', (i) => i.complete && i.naturalWidth === 1200), 've el plano de la zona nada más llegar (imagen de la propia web)');
+    ok(await seVe(p, '.mapa-pin') && await seVe(p, '.mapa-abrir'), 've el marcador del salón y «Abrir en Google Maps»');
+    ok(await p.evaluate(() => { const i = document.querySelector('.mapa-enlace img').getBoundingClientRect(), pin = document.querySelector('.mapa-pin').getBoundingClientRect(); return Math.abs((pin.left + pin.right) / 2 - (i.left + i.right) / 2) < 2 && Math.abs(pin.bottom - (i.top + i.bottom) / 2) < 3; }), 'la punta del marcador cae en el centro del plano (las coordenadas del local)');
+    ok(/OpenStreetMap/.test(await p.$eval('#mapa figcaption', (e) => e.textContent)), 'el plano cita a OpenStreetMap (licencia ODbL)');
+    const enlace = await p.$eval('.mapa-enlace', (a) => ({ href: a.href, target: a.target, rel: a.rel, nombre: a.getAttribute('aria-label') }));
+    ok(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara$/.test(enlace.href), 'el plano enlaza a la ficha del salón en Google Maps', enlace.href);
+    ok(enlace.target === '_blank' && /noopener/.test(enlace.rel) && /Google Maps/.test(enlace.nombre || ''), 'se abre en otra pestaña y dice adónde lleva');
+    // no se pulsa de verdad (abriría Google desde la prueba): se mira que todo el plano, el marcador y el botón son el enlace
+    ok(await p.evaluate(() => { const r = document.querySelector('.mapa-enlace img').getBoundingClientRect(), a = document.querySelector('.mapa-enlace'); return [[.5, .5], [.1, .15], [.9, .85], [.5, .3]].every(([x, y]) => a.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y))); }), 'pulse donde pulse en el plano, abre Google Maps');
     ok(await p.evaluate(() => document.cookie === '' && localStorage.length === 0 && sessionStorage.length === 0), 'la página no guarda cookies ni nada en el navegador');
     const llegar = await p.$eval('#donde a.btn-acento', (e) => e.href);
     ok(/destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara/.test(llegar), '«Cómo llegar» lleva a la dirección exacta');
@@ -154,7 +153,7 @@ const PERSONAS = {
       await abre(p);
       const anclas = await p.$$eval('a[href^="#"]', (l) => l.map((x) => x.getAttribute('href')));
       for (const h of anclas) ok(await p.$(h === '#contenido' ? '#contenido' : h) !== null, `${ancho}: el enlace ${h} lleva a algún sitio`);
-      for (const sel of ['.nav a[href="#salon"]', '.nav a[href="#donde"]', '[data-ver-mapa]', '.logo']) { if (await seVe(p, sel) || ancho < 700) await toca(p, sel); }
+      for (const sel of ['.nav a[href="#salon"]', '.nav a[href="#donde"]', '.logo']) { if (await seVe(p, sel) || ancho < 700) await toca(p, sel); }
       ok(!p.errores.length && await cabe(p), `${ancho}: todo pulsado sin errores`, p.errores.join(' | '));
       await p.close();
     }

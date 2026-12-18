@@ -32,7 +32,7 @@ Cambios grandes o arriesgados: rama (`git switch -c <nombre>`), `git push -u ori
 ## 3. Reglas de este repositorio
 
 - GitHub Pages: un push a `main` publica en https://impactwere.com/attrezzos-web/ .
-- Es una **propuesta**: `noindex`, aviso arriba, enlaces a impactwere.com/legal.html, letras en `fuentes-web/` (nada de Google Fonts) y el mapa solo si se pulsa «Ver el mapa». Lo comprueba `pruebas/seguridad.mjs`.
+- Es una **propuesta**: `noindex`, aviso arriba, enlaces a impactwere.com/legal.html, letras en `fuentes-web/` (nada de Google Fonts) y nada de Google incrustado: el mapa es un plano propio (OpenStreetMap) que enlaza a Google Maps. Lo comprueba `pruebas/seguridad.mjs`.
 - Solo datos de su ficha de Google (dirección, teléfono, horario, 4,6 con 88 reseñas). Servicios, precios, equipo y redes NO están: no inventarlos.
 - Las imágenes de `assets/img/` son ilustraciones provisionales: cuando lleguen las fotos del salón, cambiarlas como dice el README.
 - CSP estricta: nada de `<script>` ni `style="…"` en línea; el JavaScript va en `js/` y el estilo en `css/`. Si cambia el horario: tabla, JSON-LD y `HORARIO` de `js/sitio.js`.

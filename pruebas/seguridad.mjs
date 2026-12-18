@@ -28,7 +28,7 @@ for (const f of paginas) {
   if (!/Propuesta de web de <strong>ImpactWere<\/strong>/.test(h)) mal(`${f}: falta el aviso de propuesta de ImpactWere arriba`);
   if (/mapa\.webp/.test(h) && !/openstreetmap\.org\/copyright/.test(h)) mal(`${f}: el plano de OpenStreetMap necesita su atribución (ODbL)`);
   if (/fuentes-web\//.test(h) && !fs.existsSync(path.join(RAIZ, 'fuentes-web', 'OFL.txt'))) mal(`${f}: falta fuentes-web/OFL.txt (licencia de las letras)`);
-  if (/<iframe/i.test(h)) mal(`${f}: hay un iframe en la página (el mapa solo se carga si se pulsa «Ver el mapa»)`);
+  if (/<iframe/i.test(h) || !/frame-src 'none'/.test(h)) mal(`${f}: nada de Google incrustado (el mapa es un plano propio que enlaza a Google Maps; CSP con frame-src 'none')`);
   if (/\sstyle="/i.test(h) || /<script>(?!\s*$)/i.test(h)) mal(`${f}: estilo o script en línea (la CSP solo deja los de la propia web)`);
   for (const m of h.matchAll(/<script\b[^>]*\bsrc="(https?:[^"]+)"/gi)) if (!HOSTS_PERMITIDOS.test(m[1])) mal(`${f}: script de fuera: ${m[1]}`);
   for (const m of h.matchAll(/<link\b[^>]*rel="(?:stylesheet|modulepreload|preload)"[^>]*href="(https?:[^"]+)"/gi)) if (!HOSTS_PERMITIDOS.test(m[1])) mal(`${f}: recurso de fuera: ${m[1]}`);

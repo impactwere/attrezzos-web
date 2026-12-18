@@ -1,4 +1,4 @@
-/* Attrezzo'S: cabecera al bajar, «abierto ahora» según el horario y mapa de Google solo si se pide. */
+/* Attrezzo'S: cabecera al bajar, «abierto ahora» según el horario y «Sobre esta página» abierto si se llega con su ancla. */
 (function () {
   'use strict';
 
@@ -58,39 +58,6 @@
     var cab = document.getElementById('cab');
     if (cab) cab.classList.toggle('solida', window.scrollY > 40);
   }
-
-  /* Mapa interactivo de Google solo si la persona lo pide (consentimiento: LSSI art. 22.2), y se puede quitar
-     (retirar el consentimiento). No se recuerda la elección: en cada visita se vuelve a preguntar. */
-  var avisoMapa = null;
-  document.addEventListener('click', function (ev) {
-    var ver = ev.target.closest && ev.target.closest('[data-ver-mapa]');
-    var quitar = ev.target.closest && ev.target.closest('[data-quitar-mapa]');
-    if (ver) {
-      var c = ver.closest('.mapa-consent');
-      var caja = document.createElement('div');
-      caja.className = 'mapa-vivo';
-      var f = document.createElement('iframe');
-      f.src = c.getAttribute('data-mapa');
-      f.title = c.getAttribute('data-titulo');
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer';
-      f.className = 'mapa-marco';
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'btn btn-linea';
-      b.setAttribute('data-quitar-mapa', '');
-      b.textContent = 'Quitar el mapa de Google';
-      caja.appendChild(f);
-      caja.appendChild(b);
-      avisoMapa = c;
-      c.replaceWith(caja);
-      b.focus();
-    } else if (quitar && avisoMapa) {
-      var vivo = quitar.closest('.mapa-vivo');
-      vivo.replaceWith(avisoMapa);
-      avisoMapa.querySelector('[data-ver-mapa]').focus();
-    }
-  });
 
   /* «Sobre esta página» está plegado: si se llega con su ancla, se abre. */
   function abreDetalle() {
