@@ -33,7 +33,7 @@ Cambios grandes o arriesgados: rama (`git switch -c <nombre>`), `git push -u ori
 
 - GitHub Pages: un push a `main` publica en https://impactwere.com/attrezzos-web/ .
 - Es una **propuesta**: `noindex`, aviso arriba, enlaces a impactwere.com/legal.html, letras en `fuentes-web/` (nada de Google Fonts) y nada de Google incrustado: el mapa es un plano propio (OpenStreetMap) que enlaza a Google Maps. Lo comprueba `pruebas/seguridad.mjs`.
-- Solo datos de su ficha de Google (dirección, teléfono, horario, 4,6 con 88 reseñas). Servicios, precios, equipo y redes NO están: no inventarlos.
+- Datos de su ficha de Google (dirección, teléfono, horario, 4,6 con 88 reseñas) y del equipo solo lo que dé ImpactWere (de momento, Nuria y Raquel, al frente del salón). Servicios, precios, más empleadas y redes: cuando los pasen, nunca inventados.
 - Las imágenes de `assets/img/` son ilustraciones provisionales: cuando lleguen las fotos del salón, cambiarlas como dice el README.
 - CSP estricta: nada de `<script>` ni `style="…"` en línea; el JavaScript va en `js/` y el estilo en `css/`. Si cambia el horario: tabla, JSON-LD y `HORARIO` de `js/sitio.js`.
 - Datos reales de clientes: no se copian, no se pegan en herramientas externas y no se usan en pruebas ni simulaciones.

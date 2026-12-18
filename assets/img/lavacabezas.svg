@@ -8,22 +8,22 @@
       <stop offset="0" stop-color="#fff6e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="zocalo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2f2521"/><stop offset="1" stop-color="#1a1412"/>
+      <stop offset="0" stop-color="#f0ece5"/><stop offset="1" stop-color="#f6f3ee"/>
     </linearGradient>
     <linearGradient id="loza" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0f0c0b"/><stop offset=".45" stop-color="#3a302c"/><stop offset="1" stop-color="#0f0c0b"/>
+      <stop offset="0" stop-color="#f8f7f3"/><stop offset=".45" stop-color="#ede8df"/><stop offset="1" stop-color="#f8f7f3"/>
     </linearGradient>
     <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0d29a"/><stop offset=".5" stop-color="#bf9155"/><stop offset="1" stop-color="#7d5a33"/>
+      <stop offset="0" stop-color="#f0d29a"/><stop offset=".5" stop-color="#bf9155"/><stop offset="1" stop-color="#c4a77b"/>
     </linearGradient>
     <linearGradient id="cuero" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c2604a"/><stop offset=".55" stop-color="#9c4532"/><stop offset="1" stop-color="#6a2a1e"/>
+      <stop offset="0" stop-color="#a5cab0"/><stop offset=".55" stop-color="#95c1a2"/><stop offset="1" stop-color="#82b691"/>
     </linearGradient>
     <linearGradient id="cuero2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b4553d"/><stop offset="1" stop-color="#7a3324"/>
+      <stop offset="0" stop-color="#9ec6aa"/><stop offset="1" stop-color="#88ba97"/>
     </linearGradient>
     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4a4240"/><stop offset=".5" stop-color="#c9beb5"/><stop offset="1" stop-color="#3a3331"/>
+      <stop offset="0" stop-color="#e7e1d5"/><stop offset=".5" stop-color="#c9beb5"/><stop offset="1" stop-color="#ece7dd"/>
     </linearGradient>
     <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#8fa880"/><stop offset="1" stop-color="#4e6a48"/>
@@ -39,23 +39,23 @@
   </g>
   <rect y="716" width="1000" height="8" fill="url(#laton)"/>
   <!-- suelo -->
-  <path d="M0 1000H1000V1250H0Z" fill="#120e0d"/>
-  <path d="M0 1000H1000" stroke="#3b2e28" stroke-width="3"/>
-  <g stroke="#2a211d" stroke-width="2"><path d="M-200 1250L300 1000M100 1250L470 1000M420 1250L640 1000M760 1250L810 1000M1100 1250L980 1000"/></g>
+  <path d="M0 1000H1000V1250H0Z" fill="#f8f6f2"/>
+  <path d="M0 1000H1000" stroke="#ede9df" stroke-width="3"/>
+  <g stroke="#f2eee7" stroke-width="2"><path d="M-200 1250L300 1000M100 1250L470 1000M420 1250L640 1000M760 1250L810 1000M1100 1250L980 1000"/></g>
 
   <!-- balda con toallas -->
-  <rect x="600" y="300" width="330" height="14" rx="3" fill="#6b4a31"/>
-  <rect x="612" y="314" width="10" height="30" fill="#4b3424"/><rect x="908" y="314" width="10" height="30" fill="#4b3424"/>
+  <rect x="600" y="300" width="330" height="14" rx="3" fill="#89b797"/>
+  <rect x="612" y="314" width="10" height="30" fill="#7eb08d"/><rect x="908" y="314" width="10" height="30" fill="#7eb08d"/>
   <rect x="625" y="248" width="140" height="52" rx="16" fill="#efe6da"/>
   <rect x="625" y="248" width="140" height="10" rx="5" fill="#fff" opacity=".5"/>
-  <rect x="632" y="196" width="128" height="52" rx="16" fill="#c8664c"/>
+  <rect x="632" y="196" width="128" height="52" rx="16" fill="#a7ccb2"/>
   <rect x="640" y="150" width="112" height="46" rx="15" fill="#e3c48f"/>
-  <rect x="790" y="244" width="118" height="56" rx="16" fill="#3b2e28"/>
+  <rect x="790" y="244" width="118" height="56" rx="16" fill="#ede9df"/>
   <rect x="796" y="196" width="106" height="48" rx="15" fill="#efe6da"/>
   <!-- planta colgante -->
-  <path d="M160 0V170" stroke="#5b4636" stroke-width="3"/>
-  <path d="M110 170H210L196 250H124Z" fill="#c8664c"/>
-  <path d="M110 170H210V182H110Z" fill="#a44a35"/>
+  <path d="M160 0V170" stroke="#e6e0d3" stroke-width="3"/>
+  <path d="M110 170H210L196 250H124Z" fill="#a7ccb2"/>
+  <path d="M110 170H210V182H110Z" fill="#98c2a5"/>
   <g fill="url(#hoja)">
     <path d="M130 240C90 300 96 370 70 420C120 380 140 310 130 240Z"/>
     <path d="M150 248C140 330 170 400 150 470C190 410 185 320 150 248Z"/>
@@ -69,11 +69,11 @@
   <rect x="270" y="512" width="60" height="16" rx="6" fill="url(#laton)"/>
   <!-- lavacabezas (pila negra en su pie) -->
   <path d="M190 560H520Q520 690 400 720H310Q190 690 190 560Z" fill="url(#loza)"/>
-  <ellipse cx="355" cy="560" rx="165" ry="26" fill="#2b2320"/>
-  <ellipse cx="355" cy="556" rx="150" ry="18" fill="#0b0908"/>
+  <ellipse cx="355" cy="560" rx="165" ry="26" fill="#f1ede6"/>
+  <ellipse cx="355" cy="556" rx="150" ry="18" fill="#f9f8f5"/>
   <path d="M215 570Q240 660 300 700" stroke="#fff" stroke-opacity=".12" stroke-width="8" fill="none" stroke-linecap="round"/>
   <!-- hueco para la nuca -->
-  <path d="M470 552Q500 540 520 560L512 572Q492 560 474 566Z" fill="#3a302c"/>
+  <path d="M470 552Q500 540 520 560L512 572Q492 560 474 566Z" fill="#ede8df"/>
   <rect x="300" y="715" width="110" height="285" fill="url(#loza)"/>
   <ellipse cx="355" cy="1000" rx="90" ry="14" fill="#000" opacity=".5"/>
 
@@ -90,8 +90,8 @@
   <!-- reposapiés -->
   <path d="M860 860L960 930Q975 945 960 955L940 962L850 905Z" fill="url(#cuero2)"/>
   <!-- brazo -->
-  <rect x="640" y="796" width="170" height="30" rx="15" fill="#5c241a"/>
-  <rect x="770" y="806" width="14" height="40" fill="#4a1d15"/>
+  <rect x="640" y="796" width="170" height="30" rx="15" fill="#7db48d"/>
+  <rect x="770" y="806" width="14" height="40" fill="#77b088"/>
   <!-- cojín de la nuca -->
-  <rect x="466" y="566" width="70" height="40" rx="18" fill="#7a3324" transform="rotate(-28 500 586)"/>
+  <rect x="466" y="566" width="70" height="40" rx="18" fill="#88ba97" transform="rotate(-28 500 586)"/>
 </svg>

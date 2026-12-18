@@ -16,7 +16,18 @@ poco de JavaScript. Publicada en https://impactwere.com/attrezzos-web/ (GitHub P
 - En el móvil, barra fija abajo: Llamar · Horario · Cómo llegar.
 - Movimiento (sello giratorio de la portada, cinta y cartel): se para entero si el visitante pide «reducir movimiento».
 
-Todos los datos salen de su ficha de Google. **No hay** servicios, precios, nombres del equipo, redes ni WhatsApp: no se tienen.
+Los datos salen de su ficha de Google, salvo los nombres del equipo (Nuria y Raquel, al frente del salón), que nos ha dado
+ImpactWere. **No hay** servicios, precios, más empleadas, redes ni WhatsApp: no se tienen.
+
+**Estilo:** claro y limpio (blanco cálido, verde salvia suave y dorado). Los colores están todos en las variables de arriba
+de `css/sitio.css`. Las ilustraciones van en la misma paleta; la fachada no, porque el local de verdad es oscuro.
+
+## Añadir a alguien al equipo
+
+En `index.html`, dentro de `<ul class="equipo-lista">`, copiar un `<li class="persona">` y cambiar la inicial del círculo,
+el nombre y el cargo (por ejemplo «Estilista»). Las tarjetas se colocan solas en filas. Si llegan fotos de cada persona,
+cambiar el `<span class="monograma">` por un `<img>` redondo (y pedir su permiso de imagen por escrito). Antes de publicar
+el nombre de una empleada, que el salón confirme que está de acuerdo.
 
 ## El plano (mapa que se ve sin cargar Google)
 
@@ -114,6 +125,6 @@ Ya está hecho y lo comprueba `pruebas/seo.mjs`:
 
 ## Por confirmar con el negocio
 
-Servicios y precios, fotos propias, nombre del equipo, redes sociales, WhatsApp, cómo reservan hoy, logotipo y colores, años
+Servicios y precios, fotos propias, nombres del resto del equipo, redes sociales, WhatsApp, cómo reservan hoy, logotipo y colores, años
 abiertos y especialidades. Antes de que sea su web oficial: dominio, textos legales propios (su aviso legal y privacidad) y
 quitar el aviso de propuesta y el `noindex` solo con su autorización.

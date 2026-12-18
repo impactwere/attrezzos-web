@@ -2,19 +2,19 @@
   <!-- Ilustración provisional de ImpactWere: estantería con frascos sin etiqueta, peines, toallas y planta (sin marcas). -->
   <defs>
     <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2c231f"/><stop offset="1" stop-color="#171210"/>
+      <stop offset="0" stop-color="#f1ede6"/><stop offset="1" stop-color="#f6f4f0"/>
     </linearGradient>
     <radialGradient id="halo" cx=".5" cy=".18" r=".7">
-      <stop offset="0" stop-color="#f3c98c" stop-opacity=".42"/><stop offset=".6" stop-color="#c9805a" stop-opacity=".1"/><stop offset="1" stop-color="#c9805a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#f3c98c" stop-opacity=".42"/><stop offset=".6" stop-color="#abceb6" stop-opacity=".1"/><stop offset="1" stop-color="#abceb6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0d29a"/><stop offset=".5" stop-color="#bf9155"/><stop offset="1" stop-color="#7d5a33"/>
+      <stop offset="0" stop-color="#f0d29a"/><stop offset=".5" stop-color="#bf9155"/><stop offset="1" stop-color="#c4a77b"/>
     </linearGradient>
     <linearGradient id="cristal" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/>
     </linearGradient>
     <linearGradient id="ambar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d88a4a"/><stop offset="1" stop-color="#8e4a1f"/>
+      <stop offset="0" stop-color="#e2c48e"/><stop offset="1" stop-color="#a8844a"/>
     </linearGradient>
     <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#9db58c"/><stop offset="1" stop-color="#4e6a48"/>
@@ -24,7 +24,7 @@
   <g stroke="#000" stroke-opacity=".25" stroke-width="2"><path d="M80 0V900M200 0V900M320 0V900M440 0V900M560 0V900M680 0V900M800 0V900M920 0V900M1040 0V900M1160 0V900"/></g>
   <rect width="1200" height="900" fill="url(#halo)"/>
   <!-- lámpara -->
-  <path d="M600 0V70" stroke="#0b0807" stroke-width="4"/>
+  <path d="M600 0V70" stroke="#faf8f5" stroke-width="4"/>
   <path d="M556 112Q600 60 644 112Z" fill="url(#laton)"/>
   <ellipse cx="600" cy="113" rx="44" ry="7" fill="#f7deaa"/>
 
@@ -33,24 +33,24 @@
   <rect x="120" y="396" width="960" height="10" fill="#000" opacity=".3"/>
   <!-- frascos sin etiqueta -->
   <rect x="170" y="250" width="70" height="130" rx="14" fill="#efe6da"/><rect x="190" y="226" width="30" height="26" rx="5" fill="#c9a063"/>
-  <rect x="170" y="300" width="70" height="30" fill="#c8664c" opacity=".9"/>
-  <rect x="260" y="290" width="56" height="90" rx="10" fill="url(#ambar)"/><rect x="274" y="268" width="28" height="24" rx="4" fill="#1a1412"/>
+  <rect x="170" y="300" width="70" height="30" fill="#a7ccb2" opacity=".9"/>
+  <rect x="260" y="290" width="56" height="90" rx="10" fill="url(#ambar)"/><rect x="274" y="268" width="28" height="24" rx="4" fill="#f6f3ee"/>
   <rect x="260" y="290" width="56" height="90" rx="10" fill="url(#cristal)"/>
   <rect x="336" y="230" width="44" height="150" rx="10" fill="#8d9a86"/><rect x="346" y="204" width="24" height="28" rx="4" fill="#efe6da"/><path d="M358 204V186H384" stroke="#efe6da" stroke-width="6" fill="none"/>
   <rect x="400" y="320" width="90" height="60" rx="16" fill="#c9a063"/><rect x="404" y="306" width="82" height="18" rx="6" fill="#efe6da"/>
   <!-- bote con peines y cepillos -->
-  <path d="M520 290H630L620 380H530Z" fill="#a44a35"/>
-  <rect x="520" y="290" width="110" height="10" fill="#c8664c"/>
-  <rect x="540" y="190" width="10" height="100" rx="4" fill="#1a1412" transform="rotate(-10 545 290)"/>
-  <g transform="rotate(-10 545 290)" stroke="#1a1412" stroke-width="3"><path d="M550 200H566M550 210H566M550 220H566M550 230H566M550 240H566M550 250H566M550 260H566"/></g>
+  <path d="M520 290H630L620 380H530Z" fill="#98c2a5"/>
+  <rect x="520" y="290" width="110" height="10" fill="#a7ccb2"/>
+  <rect x="540" y="190" width="10" height="100" rx="4" fill="#f6f3ee" transform="rotate(-10 545 290)"/>
+  <g transform="rotate(-10 545 290)" stroke="#f6f3ee" stroke-width="3"><path d="M550 200H566M550 210H566M550 220H566M550 230H566M550 240H566M550 250H566M550 260H566"/></g>
   <rect x="570" y="160" width="14" height="130" rx="7" fill="url(#laton)" transform="rotate(4 577 290)"/>
   <rect x="592" y="200" width="22" height="70" rx="11" fill="#efe6da" transform="rotate(14 603 290)"/>
-  <rect x="598" y="150" width="16" height="60" rx="8" fill="#231c19" transform="rotate(14 603 290)"/>
+  <rect x="598" y="150" width="16" height="60" rx="8" fill="#f3f0ea" transform="rotate(14 603 290)"/>
   <!-- espejo de mano apoyado -->
   <g transform="rotate(8 760 300)">
     <rect x="745" y="300" width="26" height="80" rx="10" fill="url(#laton)"/>
     <circle cx="758" cy="250" r="62" fill="url(#laton)"/>
-    <circle cx="758" cy="250" r="52" fill="#3a302c"/>
+    <circle cx="758" cy="250" r="52" fill="#ede8df"/>
     <path d="M722 230Q740 200 770 204L730 270Z" fill="#fff" opacity=".22"/>
   </g>
   <!-- toallas dobladas -->
@@ -62,19 +62,19 @@
   <rect x="120" y="680" width="960" height="16" rx="3" fill="url(#laton)"/>
   <rect x="120" y="696" width="960" height="10" fill="#000" opacity=".3"/>
   <!-- tarros de color y cuencos de tinte -->
-  <rect x="170" y="600" width="74" height="80" rx="12" fill="#1a1412"/><rect x="170" y="588" width="74" height="20" rx="6" fill="#c9a063"/>
-  <rect x="260" y="610" width="74" height="70" rx="12" fill="#efe6da"/><rect x="260" y="598" width="74" height="20" rx="6" fill="#1a1412"/>
-  <path d="M370 630H500Q496 680 435 680Q374 680 370 630Z" fill="#231c19"/><ellipse cx="435" cy="630" rx="65" ry="12" fill="#c8664c"/>
+  <rect x="170" y="600" width="74" height="80" rx="12" fill="#f6f3ee"/><rect x="170" y="588" width="74" height="20" rx="6" fill="#c9a063"/>
+  <rect x="260" y="610" width="74" height="70" rx="12" fill="#efe6da"/><rect x="260" y="598" width="74" height="20" rx="6" fill="#f6f3ee"/>
+  <path d="M370 630H500Q496 680 435 680Q374 680 370 630Z" fill="#f3f0ea"/><ellipse cx="435" cy="630" rx="65" ry="12" fill="#a7ccb2"/>
   <rect x="470" y="560" width="10" height="90" rx="4" fill="#efe6da" transform="rotate(28 475 640)"/>
-  <rect x="463" y="545" width="24" height="26" rx="4" fill="#1a1412" transform="rotate(28 475 640)"/>
+  <rect x="463" y="545" width="24" height="26" rx="4" fill="#f6f3ee" transform="rotate(28 475 640)"/>
   <!-- botellas altas -->
-  <rect x="560" y="520" width="50" height="160" rx="12" fill="#c8664c"/><rect x="572" y="496" width="26" height="28" rx="4" fill="#1a1412"/>
+  <rect x="560" y="520" width="50" height="160" rx="12" fill="#a7ccb2"/><rect x="572" y="496" width="26" height="28" rx="4" fill="#f6f3ee"/>
   <rect x="626" y="545" width="50" height="135" rx="12" fill="#efe6da"/><rect x="638" y="522" width="26" height="26" rx="4" fill="#c9a063"/>
   <rect x="692" y="565" width="50" height="115" rx="12" fill="url(#ambar)"/><rect x="704" y="545" width="26" height="22" rx="4" fill="#efe6da"/>
   <rect x="692" y="565" width="50" height="115" rx="12" fill="url(#cristal)"/>
   <!-- planta en maceta con hojas que cuelgan -->
-  <path d="M860 600H1000L985 680H875Z" fill="#c8664c"/>
-  <rect x="855" y="592" width="150" height="16" rx="5" fill="#a44a35"/>
+  <path d="M860 600H1000L985 680H875Z" fill="#a7ccb2"/>
+  <rect x="855" y="592" width="150" height="16" rx="5" fill="#98c2a5"/>
   <g fill="url(#hoja)">
     <path d="M930 594C900 520 860 480 820 470C850 520 880 560 930 594Z"/>
     <path d="M934 594C940 510 980 470 1020 450C1000 510 970 560 934 594Z"/>
