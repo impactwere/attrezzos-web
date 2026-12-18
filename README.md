@@ -77,10 +77,31 @@ node pruebas/seguridad.mjs                       (con la web publicada: node pru
 CHROME=<chrome.exe> node pruebas/barrido.mjs http://127.0.0.1:8801 --anchos 320,360,390,768,1366,1920
 CHROME=<chrome.exe> node pruebas/recorridos.mjs http://127.0.0.1:8801
 CHROME=<chrome.exe> node pruebas/foco.mjs http://127.0.0.1:8801
+node pruebas/seo.mjs                             (posicionamiento en Google: 50 comprobaciones)
+CHROME=<chrome.exe> node pruebas/velocidad.mjs http://127.0.0.1:8801 --movil
 ```
 
 Salen de las pruebas de impactwere.com (`Recursos_ImpactWere/WEB_impactwere.github.io/pruebas/`). Las de navegador usan el
 `puppeteer-core` de la instalación global de `hyperframes`. Nada sale a internet: el barrido corta todo lo que no es la propia web.
+
+## Posicionamiento en Google (SEO)
+
+Ya está hecho y lo comprueba `pruebas/seo.mjs`:
+
+- Título y descripción con «peluquería», «Guadalajara» y el nombre, y un solo `h1`. Dirección canónica y `og:url`.
+- Datos estructurados `HairSalon` con dirección, coordenadas de su ficha, teléfono, horario y enlace al mapa. Todo coincide con lo que se ve en la página (Google lo compara).
+- La nota de 4,6 **no** va en los datos estructurados: Google no permite marcar reseñas sacadas de otra web, y hacerlo puede costar una penalización. Se enseña en la página con su enlace.
+- Vista previa al compartir por WhatsApp o redes (`assets/compartir.jpg`, 1200 × 630) e iconos PNG para el móvil. Si cambia la foto de la portada, se rehacen con `CHROME=<chrome.exe> node pruebas/imagenes.mjs` (`--oficial` quita la línea «Propuesta…»).
+- Velocidad: la portada pinta en menos de 1 s con la CPU frenada como un móvil modesto y no salta nada (CLS 0). Las letras principales y la imagen de la portada se piden primero.
+
+**Mientras sea propuesta lleva `noindex`, así que Google no la enseña** (lo exige la rúbrica legal). El día que sea su web, para que posicione:
+
+1. Su dominio (p. ej. `attrezzos.es`): un archivo `CNAME` y cambiar `https://impactwere.com/attrezzos-web/` por el dominio nuevo en `index.html` (canónica, `og:url`, `og:image`, JSON-LD).
+2. Quitar `noindex, nofollow` (dejar `<meta name="robots" content="index, follow">`) y el aviso de propuesta, y poner su aviso legal y su privacidad (los enlaces a impactwere.com/legal.html dejan de valer).
+3. Crear `sitemap.xml` (la página y la fecha) y `robots.txt` con `Sitemap: https://<dominio>/sitemap.xml`. Rehacer la imagen con `node pruebas/imagenes.mjs --oficial`.
+4. `node pruebas/seo.mjs --oficial https://<dominio>/` en verde.
+5. Lo que más pesa en Google para un negocio local está **fuera de la web**: en su **Perfil de Empresa de Google**, poner esta web como sitio web, completar categorías y servicios, subir fotos y contestar las reseñas. Alta en Google Search Console con el sitemap. El nombre, la dirección y el teléfono deben estar escritos igual en la web, en Google y en cualquier directorio.
+6. Lo que daría más contenido para buscar («mechas en Guadalajara», «corte de hombre»…): servicios y precios. Hoy no los tenemos: hay que pedírselos, no inventarlos.
 
 ## Por confirmar con el negocio
 

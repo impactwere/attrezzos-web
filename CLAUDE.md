@@ -21,7 +21,7 @@ Responde siempre en español.
 
 ## 2. Al terminar cada cambio que funcione (obligatorio)
 
-1. Pruebas: node pruebas/revisar.mjs . && node pruebas/seguridad.mjs && (con `python pruebas/servidor.py . 8801`) node pruebas/barrido.mjs, recorridos.mjs y foco.mjs con CHROME=<chrome.exe>. **Si fallan, no se sube**: arregla o deshaz, y dilo.
+1. Pruebas: node pruebas/revisar.mjs . && node pruebas/seguridad.mjs && node pruebas/seo.mjs && (con `python pruebas/servidor.py . 8801`) node pruebas/barrido.mjs, recorridos.mjs, foco.mjs y velocidad.mjs con CHROME=<chrome.exe>. **Si fallan, no se sube**: arregla o deshaz, y dilo.
 2. `git add` solo de los archivos que has tocado (nunca `git add .` a ciegas), `git commit -m "qué cambia y por qué"` y **`git push`**.
 3. `git status -sb` otra vez: no debe quedar `ahead` ni archivos sin guardar. Si el push se rechaza porque alguien subió antes: `git pull --rebase`, pruebas otra vez y `git push`.
 4. Di qué has cambiado, qué has comprobado y qué no.

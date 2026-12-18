@@ -49,7 +49,7 @@ const PERSONAS = {
     ok(filas.map((f) => f.replace(/\s?HOY/i, '')).join('|') === esperado.join('|'), 'el horario es el de su ficha de Google', filas.join(' | '));
     ok(await p.$$eval('#tablaHorario tr.hoy', (l) => l.length) === 1, 'el día de hoy está marcado');
     const ld = JSON.parse(await p.$eval('script[type="application/ld+json"]', (e) => e.textContent));
-    ok(ld.telephone === '+34949202168' && ld.address.postalCode === '19004' && ld.aggregateRating.ratingValue === '4.6' && ld.aggregateRating.reviewCount === '88', 'los datos para Google (JSON-LD) coinciden con los de la página');
+    ok(ld.telephone === '+34949202168' && ld.address.postalCode === '19004' && !ld.aggregateRating, 'los datos para Google (JSON-LD) coinciden con los de la página y no marcan la nota de Google');
     await toca(p, '.nav a[href="#opiniones"]'); await espera(900);
     ok(/4,6/.test(await p.$eval('#t-opiniones', (e) => e.textContent)) && /88 reseñas/.test(await p.$eval('#opiniones', (e) => e.textContent)), 've la nota 4,6 y las 88 reseñas');
     const enlace = await p.$eval('#opiniones a.btn', (e) => ({ href: e.href, target: e.target, rel: e.rel }));
