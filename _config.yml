@@ -2,4 +2,5 @@
 exclude:
   - README.md
   - CLAUDE.md
+  - DESIGN.md
   - pruebas
