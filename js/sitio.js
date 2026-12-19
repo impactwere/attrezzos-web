@@ -1,4 +1,4 @@
-/* Attrezzo'S: cabecera al bajar, «abierto ahora» según el horario y «Sobre esta página» abierto si se llega con su ancla. */
+/* Attrezzo'S: «abierto ahora» según el horario, diálogos previos de llamar y de cómo llegar, probador de cortes y «Sobre esta página». */
 (function () {
   'use strict';
 
@@ -42,12 +42,26 @@
   }
   window.attrezzoEstado = estado;
 
+  /* Texto con el horario de hoy, para los diálogos y el asistente. */
+  function textoHoy(dia) {
+    var t = HORARIO[dia];
+    if (!t.length) return 'Hoy (' + DIAS[dia] + ') está cerrado';
+    return 'Hoy, ' + DIAS[dia] + ': ' + t.map(function (x) { return hora(x[0]) + '–' + hora(x[1]); }).join(' y ');
+  }
+  window.attrezzoHoy = function () { var a = ahoraEnMadrid(); return { estado: estado(a), hoy: textoHoy(a.dia) }; };
+
   function pintaEstado() {
     var ahora = ahoraEnMadrid(), e = estado(ahora);
     var caja = document.getElementById('estado'), txt = document.getElementById('estadoTxt');
     if (caja && txt) { txt.textContent = e.texto; caja.classList.toggle('abierto', e.abierto); caja.hidden = false; }
     var cartel = document.getElementById('cartel'), cartelTxt = document.getElementById('cartelTxt');
     if (cartel && cartelTxt) { cartelTxt.textContent = e.abierto ? 'Abierto' : 'Cerrado'; cartel.classList.toggle('abierto', e.abierto); cartel.hidden = false; }
+    var hojas = document.querySelectorAll('[data-estado]');
+    for (var h = 0; h < hojas.length; h++) { hojas[h].classList.toggle('abierto', e.abierto); hojas[h].querySelector('span').textContent = e.texto; }
+    var hoys = document.querySelectorAll('[data-hoy]');
+    for (var y = 0; y < hoys.length; y++) hoys[y].textContent = textoHoy(ahora.dia);
+    var consejo = document.querySelector('[data-consejo]');
+    if (consejo) consejo.textContent = e.abierto ? 'Ahora están en el salón: dinos qué quieres hacerte y te damos hora.' : 'Ahora está cerrado: puedes llamar cuando abra, o copiar el número para luego.';
     var filas = document.querySelectorAll('#tablaHorario tr[data-dia]');
     for (var i = 0; i < filas.length; i++) {
       var hoy = +filas[i].getAttribute('data-dia') === ahora.dia;
@@ -70,37 +84,72 @@
   window.addEventListener('hashchange', abreDetalle);
   abreDetalle();
 
-  /* Vídeo de la portada: solo en pantallas anchas, sin «reducir movimiento» ni ahorro de datos. Si no, se queda la foto. */
-  function videoPortada() {
-    var v = document.getElementById('portadaVideo');
-    if (!v || typeof v.play !== 'function') return;
-    var c = navigator.connection || {};
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || !matchMedia('(min-width: 761px)').matches) return;
-    var webm = v.canPlayType('video/webm; codecs="vp9"');
-    v.src = webm ? v.getAttribute('data-webm') : v.getAttribute('data-mp4');
-    v.addEventListener('playing', function () { v.classList.add('vivo'); }, { once: true });
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  /* Diálogos previos: los enlaces de llamar y de Google Maps funcionan solos sin JavaScript;
+     con él, antes se enseña un diálogo con el número o la dirección, el horario de hoy y el botón de verdad. */
+  function dialogos() {
+    var dl = document.getElementById('dlgLlamar'), dm = document.getElementById('dlgMapa');
+    if (!dl || !dm || typeof dl.showModal !== 'function') return;
+    var origen = null;
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('[data-dialogo]');
+      if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault();
+      origen = a;
+      pintaEstado();
+      (a.getAttribute('data-dialogo') === 'mapa' ? dm : dl).showModal();
+    });
+    [dl, dm].forEach(function (d) {
+      d.addEventListener('click', function (ev) {
+        if (ev.target === d || (ev.target.closest && ev.target.closest('[data-cierra]'))) d.close();
+        var c = ev.target.closest && ev.target.closest('[data-copia]');
+        if (c) copia(c);
+        var ir = ev.target.closest && ev.target.closest('a[href]');
+        if (ir) setTimeout(function () { d.close(); }, 0);
+      });
+      d.addEventListener('close', function () { if (origen && document.contains(origen)) origen.focus(); origen = null; });
+    });
+  }
+  function copia(btn) {
+    var texto = btn.getAttribute('data-copia'), etiqueta = btn.lastChild;
+    var hecho = function () {
+      var antes = etiqueta.textContent; btn.classList.add('copiado'); etiqueta.textContent = 'Copiado';
+      setTimeout(function () { btn.classList.remove('copiado'); etiqueta.textContent = antes; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(hecho, function () {});
   }
 
-  /* Probador de peinados: three.js y los modelos solo se piden cuando la sección se acerca a la pantalla. */
+  /* Probador de cortes: cada corte y color es una foto ya hecha; se cambia al pulsar, sin guardar nada. */
   function probador() {
-    var caja = document.getElementById('probadorCaja');
-    if (!caja) return;
-    var prueba = document.createElement('canvas');
-    var gl = null; try { gl = prueba.getContext('webgl2') || prueba.getContext('webgl'); } catch (e) {}
-    if (!gl || !('IntersectionObserver' in window)) { caja.classList.add('sin-3d'); return; }
-    var hecho = false;
-    var io = new IntersectionObserver(function (e) {
-      if (hecho || !e[0].isIntersecting) return;
-      hecho = true; io.disconnect();
-      caja.classList.add('cargando');
-      import('./probador.js').then(function (m) { m.montaProbador(caja); }).catch(function () { caja.classList.add('sin-3d'); caja.classList.remove('cargando'); });
-    }, { rootMargin: '600px 0px' });
-    io.observe(caja);
+    var img = document.getElementById('probadorImg'), marco = document.getElementById('probadorFoto'), txt = document.getElementById('eleccion');
+    if (!img || !marco) return;
+    var corte = 'bob', tono = 'castano', pedido = 0;
+    var nombre = function (b) { return b.getAttribute('data-nombre') || b.textContent.trim(); };
+    function pinta() {
+      var bc = document.querySelector('[data-corte="' + corte + '"]'), bt = document.querySelector('[data-tono="' + tono + '"]');
+      var n = nombre(bc), c = nombre(bt), src = 'assets/probador/' + corte + '-' + tono + '.webp', yo = ++pedido;
+      if (txt) txt.textContent = n + ' · ' + c;
+      marco.classList.add('cambia');
+      var pre = new Image();
+      pre.onload = pre.onerror = function () {
+        if (yo !== pedido) return;
+        img.src = src; img.alt = 'Maniquí de cerámica peinado: ' + n.toLowerCase() + ', color ' + c.toLowerCase();
+        marco.classList.remove('cambia');
+      };
+      pre.src = src;
+    }
+    function grupo(attr, fija) {
+      var bs = document.querySelectorAll('[' + attr + ']');
+      for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function () {
+        for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(bs[j] === this));
+        fija(this.getAttribute(attr)); pinta();
+      });
+    }
+    grupo('data-corte', function (v) { corte = v; });
+    grupo('data-tono', function (v) { tono = v; });
   }
 
   pintaEstado();
-  videoPortada();
+  dialogos();
   probador();
   setInterval(pintaEstado, 60000);
   cabecera();

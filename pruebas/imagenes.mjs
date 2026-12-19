@@ -1,5 +1,5 @@
 // Rehace la imagen para compartir (assets/compartir.jpg, 1200 × 630) y los iconos PNG (assets/marca/icono-180.png y -192.png)
-// a partir del diseño de la web: letras de fuentes-web/, assets/foto/salon.webp y assets/marca/icono.svg.
+// a partir del diseño de la web: letras de fuentes-web/, assets/foto/portada.webp y assets/marca/icono.svg.
 //   CHROME=<chrome.exe> node pruebas/imagenes.mjs              propuesta: la imagen dice «Propuesta de web de ImpactWere»
 //   CHROME=<chrome.exe> node pruebas/imagenes.mjs --oficial    el día que sea su web: sin esa línea
 // Si cambian las fotos (la de la portada), vuelve a lanzarlo. Usa el puppeteer-core de la instalación global de hyperframes.
@@ -15,13 +15,12 @@ fs.writeFileSync(path.join(tmp, 'compartir.html'), `<!DOCTYPE html><html><head><
 @font-face{font-family:FR;font-weight:600;src:url(file:///${W}/fuentes-web/fraunces-latin-a670ed6d.woff2)}
 @font-face{font-family:SS;font-weight:400 600;src:url(file:///${W}/fuentes-web/source-sans-3-latin-48884e38.woff2)}
 html,body{margin:0;width:1200px;height:630px;background:#f7f1e8;color:#3a2a1e;overflow:hidden}
-.f{position:absolute;inset:0}.f img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
-.f:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,241,232,.95) 0%,rgba(247,241,232,.78) 38%,rgba(247,241,232,0) 66%)}
+.f{position:absolute;left:840px;right:56px;top:48px;bottom:0;border-radius:200px 200px 0 0;overflow:hidden}.f img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .t{position:absolute;left:80px;top:150px;width:620px}
 h1{font:600 132px/.95 FR;letter-spacing:-.035em;margin:0}
 .d{font:500 32px/1.4 SS;color:#6a5444;margin-top:30px}
 .p{position:absolute;left:80px;bottom:56px;font:600 21px SS;color:#fffaf3;background:#3a2a1e;padding:9px 18px;border-radius:999px}
-</style></head><body><div class="f"><img src="file:///${W}/assets/foto/salon.webp"></div><div class="t"><h1>Attrezzo'S</h1>
+</style></head><body><div class="f"><img src="file:///${W}/assets/foto/portada.webp"></div><div class="t"><h1>Attrezzo'S</h1>
 <div class="d">Peluquería en Guadalajara<br>C. de Jorge Luis Borges, 16 · 949 20 21 68</div></div>
 ${oficial ? '' : '<div class="p">Propuesta de web de ImpactWere · No es la web oficial · Imagen hecha con IA</div>'}
 </body></html>`);

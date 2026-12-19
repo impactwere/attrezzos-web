@@ -35,16 +35,25 @@ El terracota claro `#c8702e` **no** se usa para texto: no llega al contraste AA.
 Radio de 14 px en fotos, mapa y probador; botones y chips en píldora. Secciones con 72 a 128 px de aire vertical. Columnas
 5/6 en escritorio; una columna por debajo de 860 px.
 
-## Movimiento
+## Movimiento (rediseño del 19-12-2026)
 
-- Portada: vídeo en bucle de 12 s (acercamiento lento de ida y vuelta y la luz que respira) hecho con ffmpeg sobre la
-  foto. Solo en pantallas de más de 760 px, sin «reducir movimiento» ni ahorro de datos; si no, la foto fija.
-- Probador 3D: gira solo, despacio, hasta que la persona lo toca; con «reducir movimiento» se queda quieto.
-- Nada más se mueve.
+- Portada partida: el nombre grande a la izquierda y una foto alta con arco arriba a la derecha (en el móvil, la foto
+  arriba). Entra **una vez** al cargar: el texto sube 14 px en escalera (80 ms) y la foto pasa de 97 % a 100 %. Sin vídeo.
+- Al pasar el ratón: las fotos se acercan un 3 %, los chips suben 1 px y los botones flotantes 2 px.
+- Probador: la foto se atenúa un instante mientras llega la siguiente.
+- Con «reducir movimiento» no se mueve nada y todo se ve en su estado final.
 
-## Probador de peinados
+## Probador de cortes
 
-Maniquí sin cara real y siete peinados (corto, bob, con flequillo, melena, ondas, rizos, moño) modelados en Blender como
-superficies paramétricas (scripts de origen en `Proyectos/Attrezzos/3D_probador/`, fuera de este repositorio: `blender -b -P exporta.py`), exportados a GLB en
-`assets/probador/`. Se dibujan con three.js 0.171 (`vendor/three/`, MIT), con una textura de mechones dibujada en el momento
-y cinco colores. El código está en `js/probador.js` y solo se carga cuando la sección se acerca a la pantalla.
+Fotos, no 3D: el maniquí 3D quedaba pobre. Siete fotos de IA (Dreamina, Seedream 5.0 Flash) del mismo busto de cerámica
+sobre peana de nogal, una por corte (corto, bob, con flequillo, melena, ondas, rizos, moño); originales en
+`../Imágenes/dreamina/probador/`. `../3D_probador/colores.py` recorta, quita el sello y la marca de agua y hace cinco colores
+(castaño, negro, cobrizo, rubio miel, ceniza) recoloreando solo el pelo: 35 WebP de 840 × 1120 en `assets/probador/`.
+`js/sitio.js` cambia la foto al pulsar y solo pide la que se elige.
+
+## Contacto siempre a mano (memoria de webs)
+
+- Escritorio: abajo a la derecha, Cómo llegar · Llamar · «¿Dudas? Pregúntame» (el asistente). Móvil: barra fija con Llamar ·
+  Cómo llegar · Dudas.
+- Llamar y Cómo llegar abren antes un diálogo (`dialog`) con el número o la dirección, abierto/cerrado, el horario de hoy, el
+  botón de verdad y «Copiar». Sin JavaScript son enlaces normales.

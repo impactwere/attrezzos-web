@@ -1,25 +1,23 @@
 # Attrezzo'S · Propuesta de web
 
 Propuesta de ImpactWere para la **Peluquería Attrezzo'S** (C. de Jorge Luis Borges, 16 · 19004 Guadalajara · 949 20 21 68).
-**No es la web oficial.** Web informativa de una sola página, sin asistente ni formularios: HTML, CSS, un poco de JavaScript
-y three.js (en `vendor/`, sin CDN) para el probador de peinados. Publicada en https://impactwere.com/attrezzos-web/ (GitHub Pages, rama `main`).
+**No es la web oficial.** Web de una sola página, sin formularios: HTML, CSS y JavaScript propio, sin librerías. Publicada en https://impactwere.com/attrezzos-web/ (GitHub Pages, rama `main`).
 
 ## Qué tiene
 
-- Portada a todo lo ancho con una foto del salón (en escritorio, un vídeo en bucle de 12 s sobre esa foto), el nombre, el
-  teléfono y un cartel de «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid.
-- «El salón»: una foto, cómo pedir cita en tres pasos (llamar, contarlo, venir) y el equipo (Nuria y Raquel).
-- **Probador de peinados 3D** (`#probador`): un maniquí sin cara real al que se le cambian el corte (siete) y el color
-  (cinco) y que se gira con el dedo o el ratón. No usa la cámara ni fotos y no guarda nada. Es una guía para hablar de
-  ideas, **no** una lista de servicios. Detalle en `DESIGN.md`.
-- Horario con el día de hoy marcado, la valoración de Google (4,6 con 88 reseñas, con enlace, fecha de consulta y aviso de
-  que no las comprobamos; ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la fachada, «Cómo llegar» y un
-  **plano** que se ve al entrar y, al pulsarlo, abre su ficha en Google Maps en otra pestaña).
-- En el pie, «Sobre esta página» (`#esta-pagina`) y el enlace a `privacidad.html` (titular, datos, almacenamiento y créditos).
-  `404.html` propia.
-- En el móvil, barra fija abajo: Llamar · Horario · Cómo llegar.
-- Movimiento (vídeo y giro del maniquí): se para entero si el visitante pide «reducir movimiento»; con ahorro de datos no
-  baja el vídeo.
+- Portada partida: el nombre grande, «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid, Llamar y Cómo llegar,
+  la nota de Google y una foto alta con arco.
+- «El salón» (el equipo: Nuria y Raquel), «Pedir cita es una llamada» (tres pasos), horario con el día de hoy marcado,
+  la valoración de Google (4,6 con 88 reseñas, con enlace y fecha; ninguna opinión copiada ni inventada), dónde estamos
+  (fachada, «Cómo llegar» y un **plano** OpenStreetMap que abre Google Maps) y preguntas frecuentes (con FAQPage JSON-LD).
+- **Probador de cortes** (`#probador`): fotos de un maniquí con siete cortes y cinco colores. No usa la cámara ni fotos del
+  visitante y no guarda nada. Es una guía para hablar de ideas, **no** una lista de servicios. Detalle en `DESIGN.md`.
+- **Asistente automático** (`js/asistente.js`), abajo a la derecha: reglas fijas, sin IA ni red. Responde horario, dirección,
+  teléfono, cómo pedir cita, el probador y el equipo; precios y servicios: «pregúntalo al llamar». Pedir una persona da el
+  teléfono. No guarda la conversación (ni cookies, ni localStorage, ni sessionStorage).
+- Llamar y Cómo llegar abren antes un **diálogo** con el número o la dirección, el horario de hoy y «Copiar».
+- En el pie, «Sobre esta página» (`#esta-pagina`) y `privacidad.html`. `404.html` propia.
+- En el móvil, barra fija abajo: Llamar · Cómo llegar · Dudas. Con «reducir movimiento» no se mueve nada.
 
 Los datos salen de su ficha de Google, salvo los nombres del equipo (Nuria y Raquel, al frente del salón), que nos ha dado
 ImpactWere. **No hay** servicios, precios, más empleadas, redes ni WhatsApp: no se tienen.
@@ -52,16 +50,17 @@ ni marcas; los originales están en `../Imágenes/dreamina/`. La web lo dice en 
 
 | Archivo actual | Dónde sale | Foto que pedir | Formato |
 |---|---|---|---|
-| `assets/foto/salon.webp` (+ `salon-960.webp`) | Portada en escritorio | Un puesto del salón, con sitio libre a la izquierda para el nombre | Horizontal 16:9, 1600 × 900 |
-| `assets/foto/salon-movil.webp` | Portada en el móvil | El mismo puesto, en vertical | 4:5, 720 × 900 |
-| `assets/foto/salon-bucle.webm` / `.mp4` | Vídeo de la portada | Rehacerlo sobre la foto nueva (orden en `DESIGN.md`) o borrar el `<video>` | 1280 × 720, 12 s, sin sonido |
-| `assets/foto/rincon-alto.webp` | «El salón» | Otro rincón, el lavacabezas o las manos trabajando | Vertical 4:5, 720 × 900 |
+| `assets/foto/portada.webp` (+ `-640`) | Portada | Manos trabajando un pelo, sin cara, vertical | 3:4, 960 × 1280 |
+| `assets/foto/puesto.webp` (+ `-720`) | «El salón» | Un puesto con su espejo | 3:2, 1200 × 800 |
+| `assets/foto/lavacabezas-720.webp` | «El salón» | El lavacabezas | 3:2, 720 × 480 |
+| `assets/foto/corte-detalle.webp` (+ `-720`) | «Pedir cita» | Manos cortando | 3:2, 1200 × 800 |
+| `assets/foto/utensilios.webp` (+ `-720`) | «Horario» | Tijeras, peines y útiles desde arriba | 3:2, 1000 × 666 |
 
 Pasos:
 
 1. Exportar a WebP de calidad 80 con las medidas de la tabla (ffmpeg: `ffmpeg -i foto.jpg -vf scale=1600:-2 -quality 80 salon.webp`).
 2. Cambiar el `alt` de cada `<img>` en `index.html` para que describa la foto real.
-3. Quitar «Imagen ilustrativa creada con IA» (`.portada-nota`) y cambiar el párrafo de imágenes de «Sobre esta página» y de
+3. Cambiar «Imágenes creadas con IA» del pie y el párrafo de imágenes de «Sobre esta página» y de
    `privacidad.html#creditos`, con la fecha de «Última actualización».
 4. Rehacer la imagen para compartir: `CHROME=<chrome.exe> node pruebas/imagenes.mjs`. Pasar las pruebas y hacer commit y push.
 
@@ -73,8 +72,8 @@ Pasos:
 - **Colores y letras**: variables al principio de `css/sitio.css` (ver `DESIGN.md`). Letras (Fraunces y Source Sans 3) servidas desde
   `fuentes-web/` con su `letras-*.css`; si se cambian, poner el `<link>` de Google Fonts y lanzar
   `python Plantillas/Herramientas_comunes/fuentes_locales.py` desde la carpeta de trabajo.
-- **Peinados del probador**: modelos en `assets/probador/` (scripts de Blender en `../3D_probador/`); colores en `COLORES` de
-  `js/probador.js` y en las muestras `.m-*` de `css/sitio.css`.
+- **Cortes y colores del probador**: un corte nuevo es una foto más en `../Imágenes/dreamina/probador/` → `python ../3D_probador/colores.py ../Imágenes/dreamina/probador assets/probador` y un chip `data-corte` en `index.html`; los tonos están en `colores.py` y en las muestras `.m-*` de `css/sitio.css`.
+- **Asistente**: respuestas en `responder()` de `js/asistente.js`. Solo con datos de la página; si cambia el horario o el teléfono, cambiarlo también ahí.
 
 ## Lo legal (propuesta publicada en nuestro dominio)
 
