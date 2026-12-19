@@ -17,6 +17,21 @@
   var R = function (texto, op) { return { texto: texto, op: op || [] }; };
   var hoy = function () { return window.attrezzoHoy ? window.attrezzoHoy() : null; };
 
+  // Peinados del probador: si preguntas por uno, te lleva al probador con él marcado (el orden importa: lo más concreto antes)
+  var PEINADOS = [
+    ['rizo-corto', /rizos? cortos?|rizo corto/], ['semirrecogido', /semi ?recogid|media coleta/], ['recogido', /recogid|mono bajo|de invitada|chignon/],
+    ['capas', /cortina|flequillo abierto/], ['lob', / lob |media melena|long bob/], ['bob', / bob |melena corta|carre/],
+    ['asimetrico', /asimetric/], ['pixie', /pixie|garcon/], ['shag', /shag|desfilad|lobo|mullet/], ['capas', /capas|escalad|degradad/],
+    ['coleta', /coleta|ponytail/], ['trenza', /trenz/], ['liso', / lis[oa]s? |alisad|planchad/], ['flequillo', /flequillo/],
+    ['melena', /melena|pelo largo|largo/], ['ondas', /ondas|ondulad|surfer/], ['rizos', /rizo|rizad|afro/], ['mono', / mono | monos |mono alto|tomate/], ['corto', /corto|cortito/]
+  ];
+  var COLORES = [['cobrizo', /cobriz|pelirroj|rojiz|caoba/], ['miel', /miel|rubi|dorad/], ['ceniza', /ceniza|gris|plat/], ['negro', /negro|moreno oscuro/], ['castano', /castan|marron/]];
+  function peinadoDe(t) {
+    for (var i = 0; i < PEINADOS.length; i++) if (PEINADOS[i][1].test(t) && document.querySelector('[data-corte="' + PEINADOS[i][0] + '"]')) return PEINADOS[i][0];
+    return null;
+  }
+  function colorDe(t) { for (var i = 0; i < COLORES.length; i++) if (COLORES[i][1].test(t)) return COLORES[i][0]; return null; }
+
   function responder(crudo) {
     var t = ' ' + norm(crudo) + ' ';
     var h = hoy();
@@ -34,6 +49,14 @@
 
     if (/ (precio|precios|cuesta|cuestan|cuanto|vale|valen|tarifa|euros|caro|barato|pagar|tarjeta|bizum|efectivo) /.test(t))
       return R('En esta web no hay precios. Te los dicen por teléfono o en el salón: llama al *' + TEL + '* y pregunta por lo que quieras hacerte.', [llamar]);
+
+    // Un peinado del probador: se enseña allí mismo (y si es un servicio, se recuerda que lo confirma el salón)
+    var pz = peinadoDe(t);
+    if (pz && !/ (nino|ninos|nina|ninas|hijo|hija|barba|caballero|hombre) /.test(t)) {
+      var bp = document.querySelector('[data-corte="' + pz + '"]'), nom = (bp.getAttribute('data-nombre') || bp.textContent).trim();
+      var col = colorDe(t), bc = col && document.querySelector('[data-tono="' + col + '"]');
+      return { texto: 'Te lo enseño en el *probador*: *' + nom + '*' + (bc ? ', en *' + bc.getAttribute('data-nombre').toLowerCase() + '*' : '') + '. Prueba también otros colores.\n\nSi te lo pueden hacer con tu pelo te lo dicen en el salón: llama al *' + TEL + '* y cuéntaselo.', op: [{ txt: 'Ver el probador', ir: 'probador' }, llamar], accion: { corte: pz, tono: bc ? col : null } };
+    }
 
     // Un servicio concreto (niños, barba, novias…) va antes que el horario: «¿cortáis a niños y cuándo puedo ir?» pregunta las dos cosas.
     if (/ (nino|ninos|nina|ninas|crio|crios|hijo|hija|bebe|barba|caballero|caballeros|hombre|hombres|novia|novias|boda|mechas|balayage|keratina|alisado|permanente|recogido|unas|depil\w*|tratamiento|maquillaje|servicio|servicios) /.test(t)) {
@@ -116,6 +139,24 @@
     });
     cuerpo.appendChild(o);
   }
+  function enseña(a) {
+    var bc = document.querySelector('[data-corte="' + a.corte + '"]'); if (!bc) return;
+    bc.click();
+    if (a.tono) { var bt = document.querySelector('[data-tono="' + a.tono + '"]'); if (bt) bt.click(); }
+    var tira = bc.parentElement;
+    if (matchMedia('(max-width: 760px)').matches) {
+      // en móvil la foto ocupa toda la pantalla: se baja hasta que la tira de cortes quede encima de la barra de abajo
+      cerrar(false);
+      var abajo = tira.getBoundingClientRect().bottom + scrollY + 96 - innerHeight;
+      var arriba = document.getElementById('probador').getBoundingClientRect().top + scrollY;
+      scrollTo({ top: Math.max(arriba, abajo), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    } else irA('probador');
+    // en móvil los cortes van en una tira que se desliza: que el elegido quede a la vista
+    if (tira && tira.scrollWidth > tira.clientWidth) tira.scrollTo({ left: bc.offsetLeft - (tira.clientWidth - bc.offsetWidth) / 2, behavior: 'smooth' });
+    bc.classList.remove('senalado'); void bc.offsetWidth; bc.classList.add('senalado');
+    setTimeout(function () { bc.classList.remove('senalado'); }, 2600);
+  }
+
   function irA(id) {
     var el = document.getElementById(id); if (!el) return;
     if (matchMedia('(max-width: 760px)').matches) cerrar(false);
@@ -137,7 +178,8 @@
       // la misma respuesta dos veces seguidas: que se note que ha escuchado y ofrezca a una persona
       if (r.texto === ultimaRespuesta) r = R('Es lo mismo que te he contestado justo arriba: no tengo más datos sobre eso. Una persona del salón te lo resuelve por teléfono, en el *' + TEL + '*.', [llamar].concat(INICIO.slice(0, 2)));
       ultimaRespuesta = r.texto;
-      pinta(r); baja(); ocupado = false;
+      pinta(r);
+      if (r.accion) setTimeout(function () { enseña(r.accion); }, 250); baja(); ocupado = false;
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
   }
   var antes = null, ultimaRespuesta = '';

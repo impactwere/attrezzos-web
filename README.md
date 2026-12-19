@@ -10,7 +10,7 @@ Propuesta de ImpactWere para la **Peluquería Attrezzo'S** (C. de Jorge Luis Bor
 - «El salón» (el equipo: Nuria y Raquel), «Pedir cita es una llamada» (tres pasos), horario con el día de hoy marcado,
   la valoración de Google (4,6 con 88 reseñas, con enlace y fecha; ninguna opinión copiada ni inventada), dónde estamos
   (fachada, «Cómo llegar» y un **plano** OpenStreetMap que abre Google Maps) y preguntas frecuentes (con FAQPage JSON-LD).
-- **Probador de cortes** (`#probador`): fotos de un maniquí con siete cortes y cinco colores. No usa la cámara ni fotos del
+- **Probador de cortes** (`#probador`): fotos de un maniquí con once cortes y cinco colores. No usa la cámara ni fotos del
   visitante y no guarda nada. Es una guía para hablar de ideas, **no** una lista de servicios. Detalle en `DESIGN.md`.
 - **Asistente automático** (`js/asistente.js`), abajo a la derecha: reglas fijas, sin IA ni red. Responde horario, dirección,
   teléfono, cómo pedir cita, el probador y el equipo; precios y servicios: «pregúntalo al llamar». Pedir una persona da el
