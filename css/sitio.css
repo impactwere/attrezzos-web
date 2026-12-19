@@ -320,3 +320,4 @@ p { margin: 0; }
 .logo { display: inline-flex; align-items: center; min-height: 44px; }
 .nota-google { min-height: 44px; }
 .pie-detalle summary { display: flex; align-items: center; min-height: 44px; }
+.asis-pie a { color: var(--acento-hondo); font-weight: 600; }
