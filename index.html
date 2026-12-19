@@ -46,6 +46,8 @@
   <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-fuera" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-envia" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -62,9 +64,10 @@
       <a href="#donde">Dónde</a>
       <a href="#dudas">Dudas</a>
     </nav>
-    <a class="btn btn-claro cab-llamar" href="tel:+34949202168" data-dialogo="llamar" aria-label="Llamar al 949 20 21 68">
-      <svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span>949 20 21 68</span>
-    </a>
+    <div class="cab-der">
+      <span class="cab-estado" data-estado-corto hidden><i aria-hidden="true"></i><span></span></span>
+      <a class="btn btn-claro cab-llamar" href="tel:+34949202168" data-dialogo="llamar" aria-label="Llamar al 949 20 21 68"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span>949 20 21 68</span></a>
+    </div>
   </div>
 </header>
 
@@ -82,87 +85,95 @@
         <a class="nota-google entra" href="#opiniones"><span class="estrellas" aria-hidden="true"><span class="estrellas-llenas"></span></span><b>4,6 en Google</b><span>88 reseñas</span></a>
       </div>
       <figure class="portada-foto">
-        <img src="assets/foto/portada-640.webp" srcset="assets/foto/portada-640.webp 640w, assets/foto/portada.webp 960w" sizes="(max-width: 760px) 100vw, 44vw" alt="Manos de una peluquera secando con cepillo redondo una melena castaña, con luz cálida de mañana" width="960" height="1280" fetchpriority="high">
+        <img src="assets/foto/portada-640.webp" srcset="assets/foto/portada-640.webp 640w, assets/foto/portada.webp 960w" sizes="(max-width: 760px) 100vw, 40vw" alt="Manos de una peluquera secando con cepillo redondo una melena castaña, con luz cálida de mañana" width="960" height="1280" fetchpriority="high">
       </figure>
     </div>
   </section>
 
   <section class="seccion salon" id="salon" aria-labelledby="t-salon">
-    <div class="wrap salon-in">
-      <figure class="salon-grande">
-        <img src="assets/foto/puesto-720.webp" srcset="assets/foto/puesto-720.webp 720w, assets/foto/puesto.webp 1200w" sizes="(max-width: 860px) 100vw, 56vw" alt="Puesto de peluquería con un espejo redondo de nogal, una balda con cepillo y toalla y un sillón tapizado en crema" width="1200" height="800" loading="lazy">
-      </figure>
-      <div class="salon-txt">
+    <div class="wrap">
+      <div class="sec-cab">
         <h2 id="t-salon">Nuria y Raquel, al frente del salón</h2>
-        <p class="sec-txt">Una peluquería de barrio en Guadalajara, junto a los soportales de ladrillo de la calle Jorge Luis Borges. Vienes, te sientas y nos cuentas qué quieres: un corte de siempre o un cambio.</p>
-        <ul class="equipo-lista" id="equipo" aria-label="Equipo">
-          <li class="persona"><span class="monograma" aria-hidden="true">N</span><div><h3>Nuria</h3><p>Al frente del salón</p></div></li>
-          <li class="persona"><span class="monograma" aria-hidden="true">R</span><div><h3>Raquel</h3><p>Al frente del salón</p></div></li>
-        </ul>
-        <figure class="salon-peque">
-          <img src="assets/foto/lavacabezas-720.webp" alt="Lavacabezas de cerámica crema con sillón de cuero marrón y toallas de lino dobladas en una balda" width="720" height="480" loading="lazy">
-        </figure>
+        <div>
+          <p class="sec-txt">Una peluquería de barrio en Guadalajara, junto a los soportales de ladrillo de la calle Jorge Luis Borges. Vienes, te sientas y nos cuentas qué quieres: un corte de siempre o un cambio.</p>
+          <ul class="equipo-lista" id="equipo" aria-label="Equipo">
+            <li class="persona"><span class="monograma" aria-hidden="true">N</span><div><h3>Nuria</h3><p>Al frente del salón</p></div></li>
+            <li class="persona"><span class="monograma" aria-hidden="true">R</span><div><h3>Raquel</h3><p>Al frente del salón</p></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mosaico">
+        <figure><img src="assets/foto/puesto-720.webp" srcset="assets/foto/puesto-720.webp 720w, assets/foto/puesto.webp 1200w" sizes="(max-width: 860px) 100vw, 33vw" alt="Puesto de peluquería con un espejo redondo de nogal, una balda con cepillo y toalla y un sillón tapizado en crema" width="1200" height="800" loading="lazy"></figure>
+        <figure><img src="assets/foto/corte-detalle-720.webp" srcset="assets/foto/corte-detalle-720.webp 720w, assets/foto/corte-detalle.webp 1200w" sizes="(max-width: 860px) 100vw, 33vw" alt="Manos cortando con tijeras las puntas húmedas de una melena castaña, con un peine entre los dedos" width="1200" height="800" loading="lazy"></figure>
+        <figure><img src="assets/foto/lavacabezas-720.webp" alt="Lavacabezas de cerámica crema con sillón de cuero marrón y toallas de lino dobladas en una balda" width="720" height="480" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <section class="seccion cita" id="cita" aria-labelledby="t-cita">
-    <div class="wrap cita-in">
-      <div class="cita-txt">
+    <div class="wrap">
+      <div class="cita-cab">
         <h2 id="t-cita">Pedir cita es una llamada</h2>
-        <ol class="pasos" aria-label="Cómo pedir cita">
-          <li><b>Llama</b> al <a href="tel:+34949202168" data-dialogo="llamar">949 20 21 68</a> cuando esté abierto.</li>
-          <li><b>Cuéntanos</b> qué tienes en mente: una foto en el móvil o el corte que elijas en el probador.</li>
-          <li><b>Ven</b> a la calle Jorge Luis Borges, 16, a la hora que te demos.</li>
-        </ol>
         <a class="btn btn-acento" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Llamar al 949 20 21 68</a>
       </div>
-      <figure class="cita-foto">
-        <img src="assets/foto/corte-detalle-720.webp" srcset="assets/foto/corte-detalle-720.webp 720w, assets/foto/corte-detalle.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" alt="Manos cortando con tijeras las puntas húmedas de una melena castaña, con un peine entre los dedos" width="1200" height="800" loading="lazy">
-      </figure>
+      <ol class="pasos" aria-label="Cómo pedir cita">
+        <li><b>Llama</b> al <a href="tel:+34949202168" data-dialogo="llamar">949 20 21 68</a> cuando esté abierto.</li>
+        <li><b>Cuéntanos</b> qué tienes en mente: una foto en el móvil o el corte que elijas en el probador.</li>
+        <li><b>Ven</b> a la calle Jorge Luis Borges, 16, a la hora que te demos.</li>
+      </ol>
     </div>
   </section>
 
   <section class="seccion probador" id="probador" aria-labelledby="t-probador">
-    <div class="wrap probador-in">
-      <div class="probador-txt">
+    <div class="wrap">
+      <div class="sec-cab sec-cab-centro">
         <h2 id="t-probador">Prueba un corte antes de venir</h2>
         <p class="sec-txt">Elige un corte y un color y enséñaselo al salón cuando llames. Es una forma de explicar tu idea; qué se puede hacer con tu pelo te lo dicen allí.</p>
-        <fieldset class="mandos">
-          <legend>Corte</legend>
-          <div class="chips">
-            <button type="button" data-corte="corto" aria-pressed="false">Corto</button>
-            <button type="button" data-corte="bob" aria-pressed="true">Bob</button>
-            <button type="button" data-corte="flequillo" data-nombre="Con flequillo" aria-pressed="false">Con flequillo</button>
-            <button type="button" data-corte="melena" aria-pressed="false">Melena</button>
-            <button type="button" data-corte="ondas" aria-pressed="false">Ondas</button>
-            <button type="button" data-corte="rizos" aria-pressed="false">Rizos</button>
-            <button type="button" data-corte="mono" data-nombre="Moño" aria-pressed="false">Moño</button>
-          </div>
-        </fieldset>
-        <fieldset class="mandos">
-          <legend>Color</legend>
-          <div class="muestras">
-            <button type="button" data-tono="castano" data-nombre="Castaño" aria-pressed="true" class="m-castano" aria-label="Castaño"></button>
-            <button type="button" data-tono="negro" data-nombre="Negro" aria-pressed="false" class="m-negro" aria-label="Negro"></button>
-            <button type="button" data-tono="cobrizo" data-nombre="Cobrizo" aria-pressed="false" class="m-cobrizo" aria-label="Cobrizo"></button>
-            <button type="button" data-tono="miel" data-nombre="Rubio miel" aria-pressed="false" class="m-miel" aria-label="Rubio miel"></button>
-            <button type="button" data-tono="ceniza" data-nombre="Ceniza" aria-pressed="false" class="m-ceniza" aria-label="Ceniza"></button>
-          </div>
-        </fieldset>
-        <p class="probador-eleccion" id="eleccion" aria-live="polite">Bob · Castaño</p>
-        <a class="btn btn-acento" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Contarlo por teléfono</a>
-        <p class="probador-privado">No usa tu cámara ni tus fotos y no guarda nada.</p>
       </div>
-      <figure class="probador-foto" id="probadorFoto">
-        <img id="probadorImg" src="assets/probador/bob-castano.webp" alt="Maniquí de cerámica peinado: bob, color castaño" width="840" height="1120" loading="lazy">
-      </figure>
+      <div class="estudio">
+        <fieldset class="panel panel-cortes">
+          <legend>Corte</legend>
+          <div class="lista lista-cortes">
+            <button type="button" data-corte="corto" aria-pressed="false"><img src="assets/probador/mini/corto.webp" alt="" width="64" height="64" loading="lazy"><span>Corto</span></button>
+            <button type="button" data-corte="bob" aria-pressed="true"><img src="assets/probador/mini/bob.webp" alt="" width="64" height="64" loading="lazy"><span>Bob</span></button>
+            <button type="button" data-corte="flequillo" data-nombre="Con flequillo" aria-pressed="false"><img src="assets/probador/mini/flequillo.webp" alt="" width="64" height="64" loading="lazy"><span>Con flequillo</span></button>
+            <button type="button" data-corte="melena" aria-pressed="false"><img src="assets/probador/mini/melena.webp" alt="" width="64" height="64" loading="lazy"><span>Melena</span></button>
+            <button type="button" data-corte="ondas" aria-pressed="false"><img src="assets/probador/mini/ondas.webp" alt="" width="64" height="64" loading="lazy"><span>Ondas</span></button>
+            <button type="button" data-corte="rizos" aria-pressed="false"><img src="assets/probador/mini/rizos.webp" alt="" width="64" height="64" loading="lazy"><span>Rizos</span></button>
+            <button type="button" data-corte="mono" data-nombre="Moño" aria-pressed="false"><img src="assets/probador/mini/mono.webp" alt="" width="64" height="64" loading="lazy"><span>Moño</span></button>
+          </div>
+        </fieldset>
+        <div class="visor" id="probadorFoto">
+          <img id="probadorImg" src="assets/probador/bob-castano.webp" alt="Maniquí de cerámica peinado: bob, color castaño" width="840" height="1120" loading="lazy">
+          <canvas id="probador3d" role="img" aria-label="Maniquí en 3D" hidden></canvas>
+          <div class="visor-mandos" id="visorMandos" hidden>
+            <button type="button" data-gira="-1" aria-label="Girar el maniquí a la izquierda"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg></button>
+            <span>Arrastra para girarlo</span>
+            <button type="button" data-gira="1" aria-label="Girar el maniquí a la derecha"><svg class="ico" aria-hidden="true"><use href="#i-der"/></svg></button>
+          </div>
+        </div>
+        <fieldset class="panel panel-color">
+          <legend>Color</legend>
+          <div class="lista lista-tonos">
+            <button type="button" data-tono="castano" data-nombre="Castaño" aria-pressed="true"><i class="m-castano" aria-hidden="true"></i><span>Castaño</span></button>
+            <button type="button" data-tono="negro" data-nombre="Negro" aria-pressed="false"><i class="m-negro" aria-hidden="true"></i><span>Negro</span></button>
+            <button type="button" data-tono="cobrizo" data-nombre="Cobrizo" aria-pressed="false"><i class="m-cobrizo" aria-hidden="true"></i><span>Cobrizo</span></button>
+            <button type="button" data-tono="miel" data-nombre="Rubio miel" aria-pressed="false"><i class="m-miel" aria-hidden="true"></i><span>Rubio miel</span></button>
+            <button type="button" data-tono="ceniza" data-nombre="Ceniza" aria-pressed="false"><i class="m-ceniza" aria-hidden="true"></i><span>Ceniza</span></button>
+          </div>
+          <div class="eleccion-caja">
+            <p class="probador-eleccion" id="eleccion" aria-live="polite">Bob · Castaño</p>
+            <a class="btn btn-acento" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Contarlo por teléfono</a>
+            <p class="probador-privado">No usa tu cámara ni tus fotos y no guarda nada.</p>
+          </div>
+        </fieldset>
+      </div>
     </div>
   </section>
 
-  <section class="seccion horario" id="horario" aria-labelledby="t-horario">
-    <div class="wrap horario-in">
-      <div class="horario-txt">
+  <section class="seccion visita" aria-label="Horario y dirección">
+    <div class="wrap visita-in">
+      <section class="tarjeta horario" id="horario" aria-labelledby="t-horario">
         <h2 id="t-horario">Horario</h2>
         <p class="sec-txt">Mañanas y tardes de lunes a viernes, y el sábado por la mañana. Los festivos, mejor llama antes de venir.</p>
         <table class="tabla-horario" id="tablaHorario">
@@ -177,42 +188,37 @@
             <tr data-dia="0" class="cerrado"><th scope="row">Domingo</th><td>Cerrado</td></tr>
           </tbody>
         </table>
-      </div>
-      <figure class="horario-foto">
-        <img src="assets/foto/utensilios-720.webp" srcset="assets/foto/utensilios-720.webp 720w, assets/foto/utensilios.webp 1000w" sizes="(max-width: 860px) 100vw, 46vw" alt="Tijeras, peines, un cepillo redondo, pinzas de cobre y un cuenco de barro con brocha sobre un paño de lino" width="1000" height="666" loading="lazy">
-      </figure>
+      </section>
+      <section class="tarjeta donde" id="donde" aria-labelledby="t-donde">
+        <h2 id="t-donde">C. de Jorge Luis Borges, 16</h2>
+        <p class="sec-txt"><span class="direccion">19004 Guadalajara.</span> Un local de esquina, oscuro, con persiana metálica y el rótulo «Peluquería», junto a los soportales de ladrillo rojo.</p>
+        <figure class="mapa" id="mapa">
+          <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa" aria-label="Attrezzo'S: Abrir en Google Maps (se abre en otra pestaña)">
+            <img src="assets/img/mapa.webp" alt="" width="1200" height="720" loading="lazy">
+            <span class="mapa-pin" aria-hidden="true"><svg><use href="#i-pin"/></svg><b>Attrezzo'S</b></span>
+            <span class="mapa-abrir" aria-hidden="true">Abrir en Google Maps <svg><use href="#i-fuera"/></svg></span>
+          </a>
+          <figcaption>Plano: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL). Al pulsarlo se abre Google Maps en otra pestaña.</figcaption>
+        </figure>
+        <div class="acciones">
+          <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+          <a class="btn btn-linea" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>949 20 21 68</a>
+        </div>
+      </section>
     </div>
   </section>
 
   <section class="seccion opiniones" id="opiniones" aria-labelledby="t-opiniones">
     <div class="wrap opiniones-in">
-      <h2 id="t-opiniones" class="nota-grande">4,6 <span>de 5 en Google</span></h2>
-      <p class="estrellas estrellas-xl" aria-hidden="true"><span class="estrellas-llenas"></span></p>
-      <p class="sec-txt">Es la nota media de <strong>88 reseñas</strong> de clientes. Léelas allí, o deja la tuya si ya has venido.</p>
-      <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Leer las reseñas en Google <svg class="ico" aria-hidden="true"><use href="#i-fuera"/></svg></a>
-      <p class="nota-fuente">Nota y número de reseñas tal como los publica Google a 18 de diciembre de 2026. Son opiniones escritas en Google: ImpactWere no las ha redactado, elegido ni comprobado.</p>
-    </div>
-  </section>
-
-  <section class="seccion donde" id="donde" aria-labelledby="t-donde">
-    <div class="wrap donde-in">
-      <div class="donde-txt">
-        <h2 id="t-donde">C. de Jorge Luis Borges, 16</h2>
-        <p class="direccion">19004 Guadalajara</p>
-        <p class="sec-txt">Un local de esquina, oscuro, con persiana metálica y el rótulo «Peluquería», junto a los soportales de ladrillo rojo.</p>
-        <div class="acciones">
-          <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
-          <a class="btn btn-linea" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>949 20 21 68</a>
-        </div>
+      <div class="opiniones-nota">
+        <h2 id="t-opiniones" class="nota-grande">4,6 <span>de 5 en Google</span></h2>
+        <p class="estrellas estrellas-xl" aria-hidden="true"><span class="estrellas-llenas"></span></p>
       </div>
-      <figure class="mapa" id="mapa">
-        <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa" aria-label="Attrezzo'S: Abrir en Google Maps (se abre en otra pestaña)">
-          <img src="assets/img/mapa.webp" alt="" width="1200" height="720" loading="lazy">
-          <span class="mapa-pin" aria-hidden="true"><svg><use href="#i-pin"/></svg><b>Attrezzo'S</b></span>
-          <span class="mapa-abrir" aria-hidden="true">Abrir en Google Maps <svg><use href="#i-fuera"/></svg></span>
-        </a>
-        <figcaption>Plano de la zona: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL). Al pulsarlo se abre Google Maps en otra pestaña.</figcaption>
-      </figure>
+      <div class="opiniones-txt">
+        <p class="sec-txt">Es la nota media de <strong>88 reseñas</strong> de clientes. Léelas allí, o deja la tuya si ya has venido.</p>
+        <p class="nota-fuente">Nota y número de reseñas tal como los publica Google a 18 de diciembre de 2026. Son opiniones escritas en Google: ImpactWere no las ha redactado, elegido ni comprobado.</p>
+      </div>
+      <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Leer las reseñas en Google <svg class="ico" aria-hidden="true"><use href="#i-fuera"/></svg></a>
     </div>
   </section>
 
@@ -302,31 +308,41 @@
 
 <dialog class="hoja" id="dlgLlamar" aria-labelledby="llamarT">
   <div class="hoja-in">
-    <button class="hoja-cierra" type="button" data-cierra aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <p class="hoja-titulo" id="llamarT">Llamar a Attrezzo'S</p>
+    <div class="hoja-cab">
+      <span class="hoja-ico" aria-hidden="true"><svg class="ico"><use href="#i-tel"/></svg></span>
+      <p class="hoja-titulo" id="llamarT">Llamar a Attrezzo'S</p>
+      <button class="hoja-cierra" type="button" data-cierra aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
     <p class="hoja-numero">949 20 21 68</p>
-    <p class="hoja-estado" data-estado><i aria-hidden="true"></i><span></span></p>
-    <p class="hoja-hoy"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span data-hoy></span></p>
+    <div class="hoja-datos">
+      <p class="hoja-estado" data-estado><i aria-hidden="true"></i><span></span></p>
+      <p class="hoja-hoy"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span data-hoy></span></p>
+    </div>
     <p class="hoja-consejo" data-consejo>Para pedir cita, dinos qué quieres hacerte y te damos hora.</p>
     <div class="hoja-acc">
-      <a class="btn btn-acento" href="tel:+34949202168" autofocus><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Llamar ahora</a>
       <button class="btn btn-linea" type="button" data-copia="949 20 21 68"><svg class="ico" aria-hidden="true"><use href="#i-copia"/></svg>Copiar el número</button>
+      <a class="btn btn-acento" href="tel:+34949202168" autofocus><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Llamar ahora</a>
     </div>
   </div>
 </dialog>
 
 <dialog class="hoja" id="dlgMapa" aria-labelledby="mapaT">
   <div class="hoja-in">
-    <button class="hoja-cierra" type="button" data-cierra aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <p class="hoja-titulo" id="mapaT">Cómo llegar a Attrezzo'S</p>
-    <p class="hoja-dir">C. de Jorge Luis Borges, 16<br><span>19004 Guadalajara</span></p>
-    <p class="hoja-estado" data-estado><i aria-hidden="true"></i><span></span></p>
-    <p class="hoja-hoy"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span data-hoy></span></p>
+    <div class="hoja-cab">
+      <span class="hoja-ico" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg></span>
+      <p class="hoja-titulo" id="mapaT">Cómo llegar a Attrezzo'S</p>
+      <button class="hoja-cierra" type="button" data-cierra aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="hoja-dir">C. de Jorge Luis Borges, 16<span>19004 Guadalajara</span></p>
+    <div class="hoja-datos">
+      <p class="hoja-estado" data-estado><i aria-hidden="true"></i><span></span></p>
+      <p class="hoja-hoy"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span data-hoy></span></p>
+    </div>
     <p class="hoja-consejo">Búscalo así: un local de esquina, oscuro, con persiana metálica y el rótulo «Peluquería», junto a los soportales de ladrillo rojo.</p>
     <p class="hoja-aviso">Google Maps se abre en otra pestaña y, desde ahí, se aplican sus condiciones.</p>
     <div class="hoja-acc">
-      <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" autofocus><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Ir con Google Maps</a>
       <button class="btn btn-linea" type="button" data-copia="C. de Jorge Luis Borges, 16, 19004 Guadalajara"><svg class="ico" aria-hidden="true"><use href="#i-copia"/></svg>Copiar la dirección</button>
+      <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" autofocus><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Ir con Google Maps</a>
     </div>
   </div>
 </dialog>

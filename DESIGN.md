@@ -57,3 +57,16 @@ sobre peana de nogal, una por corte (corto, bob, con flequillo, melena, ondas, r
   Cómo llegar · Dudas.
 - Llamar y Cómo llegar abren antes un diálogo (`dialog`) con el número o la dirección, abierto/cerrado, el horario de hoy, el
   botón de verdad y «Copiar». Sin JavaScript son enlaces normales.
+
+## Rediseño del 19 de diciembre de 2026 (segunda vuelta)
+
+- Más compacta: secciones a `clamp(48px, 6vw, 84px)`, texto a 17 px, botones de 46 px, títulos `clamp(1.85rem, 3vw, 2.5rem)`.
+- Cabecera en tres partes simétricas: logo · menú en cápsula que marca la sección visible · «Abierto/Cerrado ahora» y teléfono.
+- El salón: título y texto lado a lado y tres fotos iguales en fila. La cita: franja oscura con los tres pasos en fila.
+- Probador como estudio simétrico: cortes (con miniatura) a la izquierda, maniquí en el centro y color a la derecha.
+  El visor 3D (`js/probador3d.js`, three.js en `vendor/three`) solo se activa para los cortes que estén en
+  `assets/probador/3d/modelos.json`; si está vacío ni se descarga three.js y se ven las fotos.
+  Los modelos tienen tres materiales por nombre: `pelo`, `ceramica`, `madera` (los separa `3D_probador/modelo_web.py`).
+  Solo modelos con licencia válida en la UE (TRELLIS de Microsoft, MIT). Hunyuan3D NO: su licencia excluye la UE.
+- Horario y dirección en dos tarjetas iguales; opiniones en una franja de tres partes.
+- Diálogos: cabecera con icono, el dato en grande, estado y horario de hoy en un panel, dos botones iguales. En móvil, hoja desde abajo.

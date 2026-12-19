@@ -1,6 +1,7 @@
 /* Attrezzo'S: «abierto ahora» según el horario, diálogos previos de llamar y de cómo llegar, probador de cortes y «Sobre esta página». */
 (function () {
   'use strict';
+  var BASE_JS = (document.currentScript && document.currentScript.src) || location.href;
 
   /* Horario: día de la semana (0 = domingo) → tramos en minutos desde las 0:00. Si cambia, cambiar también la tabla y el JSON-LD de index.html. */
   var H = function (h, m) { return h * 60 + m; };
@@ -56,6 +57,8 @@
     if (caja && txt) { txt.textContent = e.texto; caja.classList.toggle('abierto', e.abierto); caja.hidden = false; }
     var cartel = document.getElementById('cartel'), cartelTxt = document.getElementById('cartelTxt');
     if (cartel && cartelTxt) { cartelTxt.textContent = e.abierto ? 'Abierto' : 'Cerrado'; cartel.classList.toggle('abierto', e.abierto); cartel.hidden = false; }
+    var cortos = document.querySelectorAll('[data-estado-corto]');
+    for (var c = 0; c < cortos.length; c++) { cortos[c].classList.toggle('abierto', e.abierto); cortos[c].querySelector('span').textContent = e.abierto ? 'Abierto ahora' : 'Cerrado ahora'; cortos[c].hidden = false; }
     var hojas = document.querySelectorAll('[data-estado]');
     for (var h = 0; h < hojas.length; h++) { hojas[h].classList.toggle('abierto', e.abierto); hojas[h].querySelector('span').textContent = e.texto; }
     var hoys = document.querySelectorAll('[data-hoy]');
@@ -68,6 +71,22 @@
       filas[i].classList.toggle('hoy', hoy);
       if (hoy) filas[i].setAttribute('aria-current', 'date'); else filas[i].removeAttribute('aria-current');
     }
+  }
+
+  /* El menú marca la sección que se está viendo. */
+  function menuActivo() {
+    var enlaces = document.querySelectorAll('.nav a[href^="#"]');
+    if (!enlaces.length || !('IntersectionObserver' in window)) return;
+    var porId = {};
+    for (var i = 0; i < enlaces.length; i++) porId[enlaces[i].getAttribute('href').slice(1)] = enlaces[i];
+    var vistas = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { vistas[x.target.id] = x.isIntersecting; });
+      var activo = null;
+      for (var id in porId) if (vistas[id]) { activo = id; break; }
+      for (var k in porId) { if (k === activo) porId[k].setAttribute('aria-current', 'true'); else porId[k].removeAttribute('aria-current'); }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    for (var id2 in porId) { var sec = document.getElementById(id2); if (sec) io.observe(sec); }
   }
 
   function cabecera() {
@@ -128,6 +147,8 @@
       var bc = document.querySelector('[data-corte="' + corte + '"]'), bt = document.querySelector('[data-tono="' + tono + '"]');
       var n = nombre(bc), c = nombre(bt), src = 'assets/probador/' + corte + '-' + tono + '.webp', yo = ++pedido;
       if (txt) txt.textContent = n + ' · ' + c;
+      document.dispatchEvent(new CustomEvent('attrezzo:probador', { detail: { corte: corte, tono: tono, nombre: n, color: c } }));
+      if (marco.classList.contains('en-3d') && window.attrezzo3d && window.attrezzo3d.tiene(corte)) { img.src = src; return; }
       marco.classList.add('cambia');
       var pre = new Image();
       pre.onload = pre.onerror = function () {
@@ -146,11 +167,23 @@
     }
     grupo('data-corte', function (v) { corte = v; });
     grupo('data-tono', function (v) { tono = v; });
+    /* El maniquí en 3D se carga solo cuando el probador se acerca a la pantalla (three.js, servido desde vendor/). */
+    var carga = function () {
+      // solo si hay algún corte con modelo 3D; si no, ni se descarga three.js
+      fetch('assets/probador/3d/modelos.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) {
+        if (Array.isArray(l) && l.length) return import(new URL('probador3d.js', BASE_JS).href);
+      }).catch(function () { /* sin 3D: se queda la foto */ });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); carga(); } }, { rootMargin: '400px 0px' });
+      io.observe(marco);
+    } else carga();
   }
 
   pintaEstado();
   dialogos();
   probador();
+  menuActivo();
   setInterval(pintaEstado, 60000);
   cabecera();
   window.addEventListener('scroll', cabecera, { passive: true });
