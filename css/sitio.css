@@ -352,7 +352,9 @@ p { margin: 0; }
   .pasos li { position: relative; padding: 14px 16px 14px 52px; }
   .pasos li::before { position: absolute; left: 18px; top: 12px; margin: 0; font-size: 1.6rem; }
   .estudio { grid-template-columns: 1fr; gap: 12px; }
-  .visor { min-height: 0; aspect-ratio: 4 / 5; max-height: 62vh; }
+  /* en el móvil la foto marca la altura (en flujo): Safari colapsaba a 0 una caja con aspect-ratio y la foto en absoluto */
+  .visor { min-height: 0; }
+  .visor img { position: relative; inset: auto; display: block; height: auto; aspect-ratio: 4 / 5; max-height: 62vh; }
   .panel { padding: 14px; }
   .lista-cortes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 92px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
   .lista-cortes button { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 8px 4px; gap: 6px; font-size: .9rem; scroll-snap-align: start; }

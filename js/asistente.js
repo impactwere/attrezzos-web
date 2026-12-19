@@ -25,7 +25,7 @@
     ['coleta', /coleta|ponytail/], ['trenza', /trenz/], ['liso', / lis[oa]s? |alisad|planchad/], ['flequillo', /flequillo/],
     ['melena', /melena|pelo largo|largo/], ['ondas', /ondas|ondulad|surfer/], ['rizos', /rizo|rizad|afro/], ['mono', / mono | monos |mono alto|tomate/], ['corto', /corto|cortito/]
   ];
-  var COLORES = [['cobrizo', /cobriz|pelirroj|rojiz|caoba/], ['miel', /miel|rubi|dorad/], ['ceniza', /ceniza|gris|plat/], ['negro', /negro|moreno oscuro/], ['castano', /castan|marron/]];
+  var COLORES = [['cobrizo', /cobriz|pelirroj|rojiz|caoba/], ['miel', /miel|rubi|dorad/], ['ceniza', /ceniza|gris|plat/], ['negro', /negr[oa]|moren[oa] oscur/], ['castano', /castan|marron/]];
   function peinadoDe(t) {
     for (var i = 0; i < PEINADOS.length; i++) if (PEINADOS[i][1].test(t) && document.querySelector('[data-corte="' + PEINADOS[i][0] + '"]')) return PEINADOS[i][0];
     return null;
@@ -149,7 +149,8 @@
       cerrar(false);
       var abajo = tira.getBoundingClientRect().bottom + scrollY + 96 - innerHeight;
       var arriba = document.getElementById('probador').getBoundingClientRect().top + scrollY;
-      scrollTo({ top: Math.max(arriba, abajo), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      var foto = document.getElementById('probadorFoto'), tope = foto ? foto.getBoundingClientRect().top + scrollY - 76 : abajo; // el maniquí nunca se queda fuera por arriba
+      scrollTo({ top: Math.max(arriba, Math.min(abajo, tope)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } else irA('probador');
     // en móvil los cortes van en una tira que se desliza: que el elegido quede a la vista
     if (tira && tira.scrollWidth > tira.clientWidth) tira.scrollTo({ left: bc.offsetLeft - (tira.clientWidth - bc.offsetWidth) / 2, behavior: 'smooth' });
