@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script src="js/marco.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Attrezzo'S · Peluquería en Guadalajara</title>
   <meta name="description" content="Attrezzo'S, peluquería en Guadalajara (C. de Jorge Luis Borges, 16): horario, teléfono, opiniones y cómo llegar. Propuesta de web de ImpactWere.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#fbf9f5">
+  <meta name="theme-color" content="#f7f1e8">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -27,10 +27,10 @@
   <link rel="icon" href="assets/marca/icono.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/marca/icono-192.png">
   <link rel="apple-touch-icon" href="assets/marca/icono-180.png">
-  <link rel="preload" href="fuentes-web/manrope-latin-58ee1998.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fuentes-web/instrument-serif-latin-d65c2644.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/portada.svg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="fuentes-web/letras-49d5664177.css">
+  <link rel="preload" href="fuentes-web/fraunces-latin-a670ed6d.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes-web/source-sans-3-latin-48884e38.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/foto/salon.webp" imagesrcset="assets/foto/salon-movil.webp 720w, assets/foto/salon-960.webp 960w, assets/foto/salon.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="fuentes-web/letras-c4a1f2e8.css">
   <link rel="stylesheet" href="css/sitio.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","@id":"https://impactwere.com/attrezzos-web/#negocio","name":"Attrezzo'S","description":"Peluquería en Guadalajara. Ficha incluida en una propuesta de web de ImpactWere, no oficial.","url":"https://impactwere.com/attrezzos-web/","image":"https://impactwere.com/attrezzos-web/assets/compartir.jpg","telephone":"+34949202168","address":{"@type":"PostalAddress","streetAddress":"C. de Jorge Luis Borges, 16","postalCode":"19004","addressLocality":"Guadalajara","addressRegion":"Guadalajara","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":40.6296875,"longitude":-3.1815648},"hasMap":"https://www.google.com/maps/search/?api=1&query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"15:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:30","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:30"}]}</script>
   <script src="js/sitio.js" defer></script>
@@ -41,15 +41,15 @@
 
 <header class="cab" id="cab">
   <div class="wrap cab-in">
-    <a class="logo" href="#inicio" aria-label="Attrezzo'S, inicio">Attrezzo<em>'S</em></a>
+    <a class="logo" href="#inicio" aria-label="Attrezzo'S, inicio">Attrezzo'S</a>
     <nav class="nav" aria-label="Principal">
       <a href="#salon">El salón</a>
-      <a href="#equipo">Equipo</a>
+      <a href="#probador">Probador</a>
       <a href="#horario">Horario</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#donde">Dónde</a>
     </nav>
-    <a class="btn btn-claro cab-llamar" href="tel:+34949202168">
+    <a class="btn btn-claro cab-llamar" href="tel:+34949202168" aria-label="Llamar al 949 20 21 68">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>
       <span>949 20 21 68</span>
     </a>
@@ -58,11 +58,17 @@
 
 <main id="contenido">
   <section class="portada" id="inicio" aria-labelledby="t-portada">
+    <div class="portada-media">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/foto/salon-movil.webp" width="720" height="900">
+        <img src="assets/foto/salon.webp" srcset="assets/foto/salon-960.webp 960w, assets/foto/salon.webp 1600w" sizes="100vw" alt="Rincón de peluquería con un sillón de cuero color coñac frente a un espejo redondo, luz de mañana sobre una pared blanca" width="1600" height="900" fetchpriority="high">
+      </picture>
+      <video class="portada-video" id="portadaVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-webm="assets/foto/salon-bucle.webm" data-mp4="assets/foto/salon-bucle.mp4"></video>
+    </div>
     <div class="wrap portada-in">
       <div class="portada-txt">
-        <p class="ceja">Peluquería en Guadalajara</p>
-        <h1 id="t-portada">Attrezzo<em>'S</em></h1>
-        <p class="lema">Tu pelo, en buenas manos. En la calle Jorge Luis Borges, junto a los soportales de ladrillo.</p>
+        <h1 id="t-portada">Attrezzo'S</h1>
+        <p class="lema">Peluquería en Guadalajara, de barrio y sin prisas. Pide hora por teléfono.</p>
         <p class="estado" id="estado" hidden><i aria-hidden="true"></i><span id="estadoTxt"></span></p>
         <div class="acciones">
           <a class="btn btn-acento" href="tel:+34949202168">
@@ -76,130 +82,77 @@
           <b>4,6 en Google</b><span>88 reseñas</span>
         </a>
       </div>
-      <div class="portada-arte">
-        <figure class="portada-foto">
-          <img src="assets/img/portada.svg" alt="Ilustración de un rincón de peluquería: espejo redondo con marco dorado, lámpara colgante y sillón de cuero rojo" width="1000" height="1250" fetchpriority="high">
-        </figure>
-        <figure class="portada-mini">
-          <img src="assets/img/secador.svg" alt="" width="1200" height="900" loading="lazy">
-        </figure>
-        <span class="sello" aria-hidden="true">
-          <svg class="sello-giro" viewBox="0 0 200 200">
-            <defs><path id="sello-circulo" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
-            <circle cx="100" cy="100" r="98" class="sello-fondo"/>
-            <text class="sello-txt" textLength="462"><textPath href="#sello-circulo">Peluquería · Guadalajara · Attrezzo'S · </textPath></text>
-          </svg>
-          <svg class="sello-tijeras" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3.2"/><circle cx="18" cy="18" r="3.2"/><path d="M8.3 15.8 19 3M15.7 15.8 5 3"/></svg>
-        </span>
-      </div>
     </div>
+    <p class="portada-nota">Imagen ilustrativa creada con IA, no es el salón.</p>
   </section>
-
-  <div class="cinta" aria-hidden="true">
-    <div class="cinta-in">
-      <span>Peluquería en Guadalajara</span><i></i><span>C. de Jorge Luis Borges, 16</span><i></i><span>De lunes a sábado</span><i></i><span>Cita al 949 20 21 68</span><i></i>
-      <span>Peluquería en Guadalajara</span><i></i><span>C. de Jorge Luis Borges, 16</span><i></i><span>De lunes a sábado</span><i></i><span>Cita al 949 20 21 68</span><i></i>
-    </div>
-  </div>
 
   <section class="seccion salon" id="salon" aria-labelledby="t-salon">
-    <div class="wrap">
-      <div class="sec-cab">
-        <div>
-          <p class="ceja">El salón</p>
-          <h2 id="t-salon">Siéntate, <em>cuéntanos qué te apetece</em></h2>
-        </div>
-        <p class="sec-txt">Un corte de siempre o un cambio de look: llámanos, cuéntanos qué tienes en mente y te damos hora.</p>
+    <div class="wrap salon-in">
+      <figure class="salon-foto">
+        <img src="assets/foto/rincon-alto.webp" alt="Sillón de cuero frente a un espejo redondo con marco dorado y una balda con frascos de cristal" width="720" height="900" loading="lazy">
+      </figure>
+      <div class="salon-txt">
+        <h2 id="t-salon">Siéntate y cuéntanos qué te apetece</h2>
+        <p class="sec-txt">Un corte de siempre o un cambio de look. Nuria y Raquel están al frente del salón, en la calle Jorge Luis Borges, junto a los soportales de ladrillo.</p>
+        <ol class="pasos" id="cita" aria-label="Cómo pedir cita">
+          <li><b>Llama</b> al <a href="tel:+34949202168">949 20 21 68</a> cuando esté abierto.</li>
+          <li><b>Cuéntanos</b> qué tienes en mente, aunque sea una foto en el móvil.</li>
+          <li><b>Ven</b> a la calle Jorge Luis Borges, 16, a la hora que te demos.</li>
+        </ol>
+        <ul class="equipo-lista" id="equipo" aria-label="Equipo">
+          <li class="persona"><span class="monograma" aria-hidden="true">N</span><div><h3>Nuria</h3><p>Al frente del salón</p></div></li>
+          <li class="persona"><span class="monograma" aria-hidden="true">R</span><div><h3>Raquel</h3><p>Al frente del salón</p></div></li>
+        </ul>
       </div>
-      <div class="galeria">
-        <figure class="g-alta">
-          <img src="assets/img/lavacabezas.svg" alt="Ilustración de un lavacabezas negro con grifo dorado y un sillón rojo reclinado, con toallas dobladas en una balda" width="1000" height="1250" loading="lazy">
-          <figcaption>El lavado</figcaption>
-        </figure>
-        <figure class="g-ancha">
-          <img src="assets/img/tijeras.svg" alt="Ilustración de unas tijeras de peluquería abiertas y un peine sobre la encimera" width="1200" height="900" loading="lazy">
-          <figcaption>El oficio</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/secador.svg" alt="Ilustración de un secador negro, un cepillo redondo y unas pinzas sobre una encimera de mármol" width="1200" height="900" loading="lazy">
-          <figcaption>El secado</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/color.svg" alt="Ilustración abstracta de mechones de pelo en tonos cobre, castaño y rubio" width="1200" height="900" loading="lazy">
-          <figcaption>El color</figcaption>
-        </figure>
-        <figure class="g-ancha">
-          <img src="assets/img/estanteria.svg" alt="Ilustración de una estantería con frascos sin etiqueta, peines, un espejo de mano, toallas y una planta" width="1200" height="900" loading="lazy">
-          <figcaption>Los detalles</figcaption>
-        </figure>
-      </div>
-      <p class="nota-fotos">Imágenes ilustrativas de la propuesta: se cambiarán por fotos del salón.</p>
     </div>
   </section>
 
-  <section class="seccion cita" id="cita" aria-labelledby="t-cita">
-    <div class="wrap">
-      <div class="sec-cab">
-        <div>
-          <p class="ceja">Pedir cita</p>
-          <h2 id="t-cita">Pedir hora es <em>así de fácil</em></h2>
-        </div>
-        <p class="sec-txt">Sin aplicaciones ni registros: una llamada y listo.</p>
+  <section class="seccion probador" id="probador" aria-labelledby="t-probador">
+    <div class="wrap probador-in">
+      <div class="probador-txt">
+        <h2 id="t-probador">Prueba un peinado antes de venir</h2>
+        <p class="sec-txt">Gira el maniquí, cambia el corte y el color, y enséñanoslo cuando llames. Es una guía para hablar de ideas, no una lista de servicios ni de precios.</p>
+        <p class="probador-privado">No usa tu cámara ni tu foto, y no guarda nada.</p>
       </div>
-      <ol class="pasos">
-        <li>
-          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></span>
-          <h3>Llama al salón</h3>
-          <p>Al <a href="tel:+34949202168">949 20 21 68</a>, cuando esté abierto (mira el horario).</p>
-        </li>
-        <li>
-          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <h3>Cuéntanos qué quieres</h3>
-          <p>Lo que tengas en mente, aunque sea una foto en el móvil: lo hablamos y te damos hora.</p>
-        </li>
-        <li>
-          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span>
-          <h3>Ven al salón</h3>
-          <p>C. de Jorge Luis Borges, 16, en la calle de los soportales de ladrillo.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="seccion equipo" id="equipo" aria-labelledby="t-equipo">
-    <div class="wrap">
-      <div class="sec-cab">
-        <div>
-          <p class="ceja">El equipo</p>
-          <h2 id="t-equipo">Las manos <em>detrás del salón</em></h2>
+      <div class="probador-caja" id="probadorCaja">
+        <div class="probador-escena">
+          <canvas class="probador-lienzo" aria-label="Maniquí 3D con el peinado elegido. Arrastra para girarlo." role="img"></canvas>
+          <p class="probador-sin" role="status">Tu navegador no puede mostrar el maniquí en 3D. Llámanos y lo hablamos en persona.</p>
+          <p class="probador-pista" aria-hidden="true">Arrastra para girar</p>
         </div>
-        <p class="sec-txt">Nuria y Raquel están al frente de Attrezzo'S.</p>
+        <div class="probador-mandos">
+          <fieldset>
+            <legend>Corte</legend>
+            <div class="chips">
+              <button type="button" data-peinado data-valor="corto" aria-pressed="false">Corto</button>
+              <button type="button" data-peinado data-valor="bob" aria-pressed="true">Bob</button>
+              <button type="button" data-peinado data-valor="flequillo" aria-pressed="false">Con flequillo</button>
+              <button type="button" data-peinado data-valor="melena" aria-pressed="false">Melena</button>
+              <button type="button" data-peinado data-valor="ondas" aria-pressed="false">Ondas</button>
+              <button type="button" data-peinado data-valor="rizos" aria-pressed="false">Rizos</button>
+              <button type="button" data-peinado data-valor="mono" data-nombre="Moño" aria-pressed="false">Moño</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Color</legend>
+            <div class="muestras">
+              <button type="button" data-color data-valor="castano" data-nombre="Castaño" aria-pressed="true" class="m-castano" aria-label="Castaño"></button>
+              <button type="button" data-color data-valor="negro" data-nombre="Negro" aria-pressed="false" class="m-negro" aria-label="Negro"></button>
+              <button type="button" data-color data-valor="cobrizo" data-nombre="Cobrizo" aria-pressed="false" class="m-cobrizo" aria-label="Cobrizo"></button>
+              <button type="button" data-color data-valor="miel" data-nombre="Rubio miel" aria-pressed="false" class="m-miel" aria-label="Rubio miel"></button>
+              <button type="button" data-color data-valor="ceniza" data-nombre="Ceniza" aria-pressed="false" class="m-ceniza" aria-label="Ceniza"></button>
+            </div>
+          </fieldset>
+          <p class="probador-estado" data-estado aria-live="polite"></p>
+        </div>
       </div>
-      <ul class="equipo-lista">
-        <li class="persona">
-          <span class="monograma" aria-hidden="true">N</span>
-          <div>
-            <h3>Nuria</h3>
-            <p>Al frente del salón</p>
-          </div>
-        </li>
-        <li class="persona">
-          <span class="monograma" aria-hidden="true">R</span>
-          <div>
-            <h3>Raquel</h3>
-            <p>Al frente del salón</p>
-          </div>
-        </li>
-      </ul>
     </div>
   </section>
 
   <section class="seccion horario" id="horario" aria-labelledby="t-horario">
     <div class="wrap horario-in">
       <div class="horario-txt">
-        <div class="cartel" id="cartel" aria-hidden="true" hidden><span class="cartel-placa" id="cartelTxt">Abierto</span></div>
-        <p class="ceja">Horario</p>
-        <h2 id="t-horario">Cuándo <em>estamos</em></h2>
+        <h2 id="t-horario">Horario</h2>
         <p class="sec-txt">Mañanas y tardes de lunes a viernes, y el sábado por la mañana. Los festivos, mejor llama antes de venir.</p>
         <a class="btn btn-acento" href="tel:+34949202168">Llamar al 949 20 21 68</a>
       </div>
@@ -220,40 +173,27 @@
 
   <section class="seccion opiniones" id="opiniones" aria-labelledby="t-opiniones">
     <div class="wrap opiniones-in">
-      <p class="ceja">Opiniones</p>
-      <h2 id="t-opiniones" class="nota-grande">4,6 <span>de 5</span></h2>
+      <h2 id="t-opiniones" class="nota-grande">4,6 <span>de 5 en Google</span></h2>
       <p class="estrellas estrellas-xl" aria-hidden="true"><span class="estrellas-llenas"></span></p>
-      <p class="sec-txt">Es la nota media de <strong>88 reseñas</strong> de clientes en Google. Léelas allí, o deja la tuya si ya has venido.</p>
+      <p class="sec-txt">Es la nota media de <strong>88 reseñas</strong> de clientes. Léelas allí, o deja la tuya si ya has venido.</p>
+      <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Leer las reseñas en Google <span aria-hidden="true">↗</span></a>
       <p class="nota-fuente">Nota y número de reseñas tal como los publica Google a 18 de diciembre de 2026. Son opiniones escritas en Google: ImpactWere no las ha redactado, elegido ni comprobado.</p>
-      <div class="acciones">
-        <a class="btn btn-acento" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Leer las reseñas en Google <span aria-hidden="true">↗</span></a>
-      </div>
     </div>
   </section>
 
   <section class="seccion donde" id="donde" aria-labelledby="t-donde">
     <div class="wrap donde-in">
       <div class="donde-txt">
-        <p class="ceja">Dónde estamos</p>
-        <h2 id="t-donde">C. de Jorge Luis Borges, <em>16</em></h2>
+        <h2 id="t-donde">C. de Jorge Luis Borges, 16</h2>
         <p class="direccion">19004 Guadalajara</p>
-        <p class="sec-txt">Así reconocerás el local:</p>
-        <ul class="pistas">
-          <li>Local de esquina, de color oscuro</li>
-          <li>Persiana metálica</li>
-          <li>Rótulo «Peluquería»</li>
-          <li>Soportales de ladrillo rojo</li>
-        </ul>
+        <p class="sec-txt">Un local de esquina, oscuro, con persiana metálica y el rótulo «Peluquería», junto a los soportales de ladrillo rojo.</p>
         <div class="acciones">
           <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
           <a class="btn btn-linea" href="tel:+34949202168">949 20 21 68</a>
         </div>
       </div>
-      <figure class="donde-foto">
-        <img src="assets/img/fachada.svg" alt="Ilustración de la fachada: local de esquina oscuro con persiana metálica y rótulo de peluquería junto a unos soportales de ladrillo rojo" width="1200" height="800" loading="lazy">
-      </figure>
       <figure class="mapa" id="mapa">
-        <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" aria-label="Abrir Attrezzo'S en Google Maps (se abre en otra pestaña)">
+        <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" aria-label="Attrezzo'S: Abrir en Google Maps (se abre en otra pestaña)">
           <img src="assets/img/mapa.webp" alt="" width="1200" height="720" loading="lazy">
           <span class="mapa-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><b>Attrezzo'S</b></span>
           <span class="mapa-abrir" aria-hidden="true">Abrir en Google Maps <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -268,7 +208,7 @@
   <div class="wrap pie-in">
     <div class="pie-cols">
       <div>
-        <p class="logo">Attrezzo<em>'S</em></p>
+        <p class="logo">Attrezzo'S</p>
         <p class="pie-lema">Peluquería en Guadalajara.</p>
       </div>
       <div>
@@ -281,23 +221,23 @@
         <p>Lunes a jueves: 10:00–14:00 y 15:30–20:00<br>Viernes: 9:30–14:00 y 15:30–20:00<br>Sábado: 9:00–13:30 · Domingo: cerrado</p>
       </div>
     </div>
-    <p class="pie-legal">Propuesta de web de ImpactWere para Attrezzo'S. No es la web oficial del salón. Imágenes ilustrativas hechas para la propuesta. · <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Cookies</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a> · <a href="#esta-pagina">Sobre esta página</a></p>
+    <p class="pie-legal">Propuesta de web de ImpactWere para Attrezzo'S. No es la web oficial del salón. · <a href="privacidad.html">Privacidad y créditos</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a> · <a href="https://impactwere.com/legal.html#cookies">Cookies</a> · <a href="#esta-pagina">Sobre esta página</a></p>
     <details class="pie-detalle" id="esta-pagina">
       <summary>Sobre esta página: datos, cookies e imágenes</summary>
       <div class="pie-detalle-in">
         <h2 class="pie-titulo">Quién la publica</h2>
         <p>Es una propuesta que ImpactWere ha preparado para enseñársela a Attrezzo'S. La publica ImpactWere (sus datos están en el <a href="https://impactwere.com/legal.html#aviso">aviso legal</a>); no es la web del salón ni habla en su nombre. El nombre, la dirección, el teléfono, el horario y la valoración salen de la ficha pública del negocio en Google, consultada el 18 de diciembre de 2026. Los nombres del equipo son los que nos han facilitado para preparar la propuesta.</p>
         <h2 class="pie-titulo">Tus datos</h2>
-        <p>Esta página no tiene formularios ni te pide ningún dato. Los botones de llamar abren el teléfono de tu móvil: la llamada es entre tú y el salón.</p>
+        <p>Esta página no tiene formularios ni te pide ningún dato. Los botones de llamar abren el teléfono de tu móvil: la llamada es entre tú y el salón. El probador de peinados funciona dentro de tu navegador: no usa la cámara ni fotos y no guarda lo que eliges.</p>
         <h2 class="pie-titulo">Cookies y lo que se carga</h2>
-        <p>Esta página no usa cookies ni guarda nada en tu navegador. Todo lo que carga (textos, letras, imágenes y el plano) está en el propio servidor de impactwere.com: abrirla no envía nada a otras empresas.</p>
+        <p>Esta página no usa cookies ni guarda nada en tu navegador. Todo lo que carga (textos, letras, imágenes, vídeo, el maniquí 3D y el plano) está en el propio servidor de impactwere.com: abrirla no envía nada a otras empresas.</p>
         <ul>
           <li><strong>Enlaces a Google Maps</strong> (el plano, «Cómo llegar» y «Leer las reseñas»): abren Google Maps en otra pestaña solo si los pulsas. Desde ahí se aplican las condiciones y la <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener noreferrer">política de cookies</a> de Google.</li>
         </ul>
-        <p>Más detalle en la <a href="https://impactwere.com/legal.html#privacidad">política de privacidad</a> y la <a href="https://impactwere.com/legal.html#cookies">política de cookies</a> de ImpactWere.</p>
+        <p>Más detalle en la página de <a href="privacidad.html">privacidad y créditos</a> y en la <a href="https://impactwere.com/legal.html#privacidad">política de privacidad de ImpactWere</a>.</p>
         <h2 class="pie-titulo">Imágenes, plano y letras</h2>
-        <p>Las ilustraciones las ha dibujado ImpactWere para esta propuesta: no son fotos del salón y no sale ninguna persona. El plano es de © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>, con licencia ODbL. Las letras Instrument Serif y Manrope tienen licencia <a href="fuentes-web/OFL.txt">SIL Open Font License 1.1</a>.</p>
-        <p class="pie-fecha">Última actualización: 18 de diciembre de 2026.</p>
+        <p>Las fotos del salón y el vídeo de la portada son imágenes creadas con IA (Dreamina) para esta propuesta: no son fotos de Attrezzo'S y no sale ninguna persona. El maniquí 3D lo ha modelado ImpactWere y se dibuja con three.js (licencia MIT). El plano es de © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>, con licencia ODbL. Las letras Fraunces y Source Sans 3 tienen licencia <a href="fuentes-web/OFL.txt">SIL Open Font License 1.1</a>.</p>
+        <p class="pie-fecha">Última actualización: 19 de diciembre de 2026.</p>
       </div>
     </details>
   </div>

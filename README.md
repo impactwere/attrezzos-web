@@ -1,26 +1,31 @@
 # Attrezzo'S · Propuesta de web
 
 Propuesta de ImpactWere para la **Peluquería Attrezzo'S** (C. de Jorge Luis Borges, 16 · 19004 Guadalajara · 949 20 21 68).
-**No es la web oficial.** Web informativa de una sola página, sin asistente, sin formularios y sin dependencias: HTML, CSS y un
-poco de JavaScript. Publicada en https://impactwere.com/attrezzos-web/ (GitHub Pages, rama `main`).
+**No es la web oficial.** Web informativa de una sola página, sin asistente ni formularios: HTML, CSS, un poco de JavaScript
+y three.js (en `vendor/`, sin CDN) para el probador de peinados. Publicada en https://impactwere.com/attrezzos-web/ (GitHub Pages, rama `main`).
 
 ## Qué tiene
 
-- Portada con el nombre, el teléfono y un cartel de «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid.
-- Cinta con los datos del salón que se desplaza, galería de cinco ilustraciones, «Pedir cita» en tres pasos (llamar, contarlo, venir),
-  horario con el día de hoy marcado y un cartel colgante de «Abierto / Cerrado», la valoración de Google (4,6 con 88 reseñas, con enlace a sus reseñas,
-  fecha de consulta y aviso de que no las comprobamos; ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la
-  fachada, «Cómo llegar» y un **plano** que se ve al entrar y, al pulsarlo, abre su ficha en Google Maps en otra pestaña).
-- En el pie, «Sobre esta página» (`#esta-pagina`): quién la publica, de dónde salen los datos, que no usa cookies, el único
-  contacto con terceros (los enlaces a Google Maps, solo si se pulsan), origen de imágenes, plano y letras, y la fecha.
+- Portada a todo lo ancho con una foto del salón (en escritorio, un vídeo en bucle de 12 s sobre esa foto), el nombre, el
+  teléfono y un cartel de «Abierto ahora / Cerrado ahora» calculado con la hora de Madrid.
+- «El salón»: una foto, cómo pedir cita en tres pasos (llamar, contarlo, venir) y el equipo (Nuria y Raquel).
+- **Probador de peinados 3D** (`#probador`): un maniquí sin cara real al que se le cambian el corte (siete) y el color
+  (cinco) y que se gira con el dedo o el ratón. No usa la cámara ni fotos y no guarda nada. Es una guía para hablar de
+  ideas, **no** una lista de servicios. Detalle en `DESIGN.md`.
+- Horario con el día de hoy marcado, la valoración de Google (4,6 con 88 reseñas, con enlace, fecha de consulta y aviso de
+  que no las comprobamos; ninguna opinión copiada ni inventada) y dónde estamos (cómo reconocer la fachada, «Cómo llegar» y un
+  **plano** que se ve al entrar y, al pulsarlo, abre su ficha en Google Maps en otra pestaña).
+- En el pie, «Sobre esta página» (`#esta-pagina`) y el enlace a `privacidad.html` (titular, datos, almacenamiento y créditos).
+  `404.html` propia.
 - En el móvil, barra fija abajo: Llamar · Horario · Cómo llegar.
-- Movimiento (sello giratorio de la portada, cinta y cartel): se para entero si el visitante pide «reducir movimiento».
+- Movimiento (vídeo y giro del maniquí): se para entero si el visitante pide «reducir movimiento»; con ahorro de datos no
+  baja el vídeo.
 
 Los datos salen de su ficha de Google, salvo los nombres del equipo (Nuria y Raquel, al frente del salón), que nos ha dado
 ImpactWere. **No hay** servicios, precios, más empleadas, redes ni WhatsApp: no se tienen.
 
-**Estilo:** claro y limpio (blanco cálido, verde salvia suave y dorado). Los colores están todos en las variables de arriba
-de `css/sitio.css`. Las ilustraciones van en la misma paleta; la fachada no, porque el local de verdad es oscuro.
+**Estilo:** «Cálido artesanal», elegido en el selector de estilos (crema, tinta marrón y terracota; Fraunces y Source Sans 3).
+Todo en `DESIGN.md` y en las variables de arriba de `css/sitio.css`.
 
 ## Añadir a alguien al equipo
 
@@ -41,48 +46,39 @@ y 5). Por eso la CSP lleva `frame-src 'none'`.
 
 ## Cambiar las imágenes por las fotos del salón
 
-Las imágenes de `assets/img/` son **ilustraciones provisionales** dibujadas para la propuesta (SVG, sin personas ni marcas).
-Cuando el cliente mande sus fotos:
+Las fotos de `assets/foto/` son **imágenes creadas con IA** (Dreamina, Seedream 5.0 Flash) para la propuesta, sin personas
+ni marcas; los originales están en `../Imágenes/dreamina/`. La web lo dice en la portada, en «Sobre esta página» y en
+`privacidad.html`. Cuando el cliente mande sus fotos:
 
-| Archivo actual | Dónde sale | Foto que pedir | Formato recomendado |
+| Archivo actual | Dónde sale | Foto que pedir | Formato |
 |---|---|---|---|
-| `assets/img/portada.svg` | Portada (arco grande) | Un puesto del salón: espejo y sillón | Vertical 4:5, 1000 × 1250 |
-| `assets/img/secador.svg` | Portada (tarjeta pequeña) y galería («El secado») | Secador y cepillos, o un peinado terminado | Horizontal 4:3, 1200 × 900 |
-| `assets/img/lavacabezas.svg` | Galería, foto alta («El lavado») | El lavacabezas | Vertical 4:5, 1000 × 1250 |
-| `assets/img/tijeras.svg` | Galería, foto ancha («El oficio») | Las manos trabajando, o herramientas | Horizontal 4:3, 1200 × 900 |
-| `assets/img/color.svg` | Galería («El color») | Un trabajo de color o peinado (con permiso de quien sale) | Horizontal 4:3, 1200 × 900 |
-| `assets/img/estanteria.svg` | Galería, foto ancha («Los detalles») | Estantería o mostrador (sin marcas de productos a la vista) | Horizontal 4:3, 1200 × 900 |
-| `assets/img/fachada.svg` | Dónde estamos | La fachada de día | Horizontal 3:2, 1200 × 800 |
-
-En la galería, las fotos altas y anchas se recortan para llenar su hueco: si una sale mal encuadrada, ajustar
-`object-position` en `css/sitio.css` (`.galeria .g-alta img`). Si cambia la de la portada, rehacer la imagen para compartir
-con `CHROME=<chrome.exe> node pruebas/imagenes.mjs`.
+| `assets/foto/salon.webp` (+ `salon-960.webp`) | Portada en escritorio | Un puesto del salón, con sitio libre a la izquierda para el nombre | Horizontal 16:9, 1600 × 900 |
+| `assets/foto/salon-movil.webp` | Portada en el móvil | El mismo puesto, en vertical | 4:5, 720 × 900 |
+| `assets/foto/salon-bucle.webm` / `.mp4` | Vídeo de la portada | Rehacerlo sobre la foto nueva (orden en `DESIGN.md`) o borrar el `<video>` | 1280 × 720, 12 s, sin sonido |
+| `assets/foto/rincon-alto.webp` | «El salón» | Otro rincón, el lavacabezas o las manos trabajando | Vertical 4:5, 720 × 900 |
 
 Pasos:
 
-1. Convertir cada foto a WebP de calidad 80 y menos de 250 KB, por ejemplo `assets/img/portada.webp`
-   (con Pillow: `Image.open(f).convert("RGB").resize((1000, 1250)).save("portada.webp", quality=80)`).
-2. En `index.html`, cambiar en su `<img>` el `src` (de `.svg` a `.webp`), el `width`/`height` si cambian las medidas y el `alt`
-   (que describa la foto real). Todas las rutas están en `index.html` y en ningún sitio más (la portada, también en el `preload` de la cabecera).
-3. Quitar «Imágenes ilustrativas…» (`.nota-fotos` en «El salón») y la frase del pie que dice lo mismo, y cambiar en
-   «Sobre esta página» el párrafo de imágenes (de quién son las fotos) y la fecha de «Última actualización».
-4. Borrar los `.svg` que ya no se usen, pasar las pruebas y hacer commit y push.
-
-Antes de subirlas: que el cliente declare por escrito que las fotos son suyas (o tiene licencia) y, si sale alguien
-reconocible, el permiso por escrito de esa persona (rúbrica 1.5; modelo en `../Contrato_y_documentación/`). Nada de fotos
-sacadas de Google o de otras webs, ni con marcas de productos sin permiso del fabricante.
+1. Exportar a WebP de calidad 80 con las medidas de la tabla (ffmpeg: `ffmpeg -i foto.jpg -vf scale=1600:-2 -quality 80 salon.webp`).
+2. Cambiar el `alt` de cada `<img>` en `index.html` para que describa la foto real.
+3. Quitar «Imagen ilustrativa creada con IA» (`.portada-nota`) y cambiar el párrafo de imágenes de «Sobre esta página» y de
+   `privacidad.html#creditos`, con la fecha de «Última actualización».
+4. Rehacer la imagen para compartir: `CHROME=<chrome.exe> node pruebas/imagenes.mjs`. Pasar las pruebas y hacer commit y push.
 
 ## Cambiar otros datos
 
 - **Horario**: tres sitios en `index.html` y uno en JS: la tabla `#tablaHorario`, el JSON-LD (`openingHoursSpecification`) y
   `HORARIO` en `js/sitio.js` (lo usa el cartel de «Abierto ahora»). La prueba `recorridos.mjs` comprueba la tabla y el cartel.
 - **Teléfono, dirección y valoración**: en `index.html` (texto y JSON-LD). La nota de Google cambia con el tiempo: revisarla antes de enseñar la web.
-- **Colores y letras**: variables al principio de `css/sitio.css`. Letras (Instrument Serif y Manrope) servidas desde `fuentes-web/`;
-  si se cambian, poner el `<link>` de Google Fonts y lanzar `python Plantillas/Herramientas_comunes/fuentes_locales.py` desde la carpeta de trabajo.
+- **Colores y letras**: variables al principio de `css/sitio.css` (ver `DESIGN.md`). Letras (Fraunces y Source Sans 3) servidas desde
+  `fuentes-web/` con su `letras-*.css`; si se cambian, poner el `<link>` de Google Fonts y lanzar
+  `python Plantillas/Herramientas_comunes/fuentes_locales.py` desde la carpeta de trabajo.
+- **Peinados del probador**: modelos en `assets/probador/` (scripts de Blender en `../3D_probador/`); colores en `COLORES` de
+  `js/probador.js` y en las muestras `.m-*` de `css/sitio.css`.
 
 ## Lo legal (propuesta publicada en nuestro dominio)
 
-`noindex, nofollow`; aviso de propuesta arriba y en el pie; enlaces a privacidad, cookies y aviso legal de impactwere.com;
+`noindex, nofollow`; aviso de propuesta arriba y en el pie; `privacidad.html` propia y enlaces a privacidad, cookies y aviso legal de impactwere.com;
 letras propias con su licencia (`fuentes-web/OFL.txt`); plano propio que enlaza a Google Maps (nada de Google incrustado);
 sin cookies ni almacenamiento; política de seguridad (CSP) que solo
 deja cargar lo de la propia web; protección contra marcos ajenos (`js/marco.js`). Por la CSP,

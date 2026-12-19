@@ -70,7 +70,38 @@
   window.addEventListener('hashchange', abreDetalle);
   abreDetalle();
 
+  /* Vídeo de la portada: solo en pantallas anchas, sin «reducir movimiento» ni ahorro de datos. Si no, se queda la foto. */
+  function videoPortada() {
+    var v = document.getElementById('portadaVideo');
+    if (!v || typeof v.play !== 'function') return;
+    var c = navigator.connection || {};
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || !matchMedia('(min-width: 761px)').matches) return;
+    var webm = v.canPlayType('video/webm; codecs="vp9"');
+    v.src = webm ? v.getAttribute('data-webm') : v.getAttribute('data-mp4');
+    v.addEventListener('playing', function () { v.classList.add('vivo'); }, { once: true });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+
+  /* Probador de peinados: three.js y los modelos solo se piden cuando la sección se acerca a la pantalla. */
+  function probador() {
+    var caja = document.getElementById('probadorCaja');
+    if (!caja) return;
+    var prueba = document.createElement('canvas');
+    var gl = null; try { gl = prueba.getContext('webgl2') || prueba.getContext('webgl'); } catch (e) {}
+    if (!gl || !('IntersectionObserver' in window)) { caja.classList.add('sin-3d'); return; }
+    var hecho = false;
+    var io = new IntersectionObserver(function (e) {
+      if (hecho || !e[0].isIntersecting) return;
+      hecho = true; io.disconnect();
+      caja.classList.add('cargando');
+      import('./probador.js').then(function (m) { m.montaProbador(caja); }).catch(function () { caja.classList.add('sin-3d'); caja.classList.remove('cargando'); });
+    }, { rootMargin: '600px 0px' });
+    io.observe(caja);
+  }
+
   pintaEstado();
+  videoPortada();
+  probador();
   setInterval(pintaEstado, 60000);
   cabecera();
   window.addEventListener('scroll', cabecera, { passive: true });
