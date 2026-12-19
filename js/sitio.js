@@ -74,6 +74,15 @@
   }
 
   /* El menú marca la sección que se está viendo. */
+  // Opiniones: la nota aparece y las estrellas se rellenan una vez, al llegar (sin movimiento si se pide menos movimiento)
+  function animaOpiniones() {
+    var op = document.getElementById('opiniones');
+    if (!op || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-anima');
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { op.classList.add('visto'); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(op);
+  }
+
   function menuActivo() {
     var enlaces = document.querySelectorAll('.nav a[href^="#"]');
     if (!enlaces.length || !('IntersectionObserver' in window)) return;
@@ -142,11 +151,15 @@
     var img = document.getElementById('probadorImg'), marco = document.getElementById('probadorFoto'), txt = document.getElementById('eleccion');
     if (!img || !marco) return;
     var corte = 'bob', tono = 'castano', pedido = 0;
-    var nombre = function (b) { return b.getAttribute('data-nombre') || b.textContent.trim(); };
+    var nombre = function (b) { return b.getAttribute('data-nombre') || b.textContent.trim(); };  // data-nombre: sin la descripción
     function pinta() {
       var bc = document.querySelector('[data-corte="' + corte + '"]'), bt = document.querySelector('[data-tono="' + tono + '"]');
       var n = nombre(bc), c = nombre(bt), src = 'assets/probador/' + corte + '-' + tono + '.webp', yo = ++pedido;
-      if (txt) txt.textContent = n + ' · ' + c;
+      if (txt) {
+        txt.textContent = n + ' · ' + c;
+        var d = bt.querySelector('small');  // cómo es el color en palabras (para quien no distingue bien los tonos)
+        if (d) { var sm = document.createElement('small'); sm.textContent = d.textContent; txt.appendChild(sm); }
+      }
       document.dispatchEvent(new CustomEvent('attrezzo:probador', { detail: { corte: corte, tono: tono, nombre: n, color: c } }));
       if (marco.classList.contains('en-3d') && window.attrezzo3d && window.attrezzo3d.tiene(corte)) { img.src = src; return; }
       marco.classList.add('cambia');
@@ -183,7 +196,7 @@
   pintaEstado();
   dialogos();
   probador();
-  menuActivo();
+  menuActivo(); animaOpiniones();
   setInterval(pintaEstado, 60000);
   cabecera();
   window.addEventListener('scroll', cabecera, { passive: true });

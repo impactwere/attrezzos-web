@@ -35,11 +35,17 @@
     if (/ (precio|precios|cuesta|cuestan|cuanto|vale|valen|tarifa|euros|caro|barato|pagar|tarjeta|bizum|efectivo) /.test(t))
       return R('En esta web no hay precios. Te los dicen por teléfono o en el salón: llama al *' + TEL + '* y pregunta por lo que quieras hacerte.', [llamar]);
 
+    // Un servicio concreto (niños, barba, novias…) va antes que el horario: «¿cortáis a niños y cuándo puedo ir?» pregunta las dos cosas.
+    if (/ (nino|ninos|nina|ninas|crio|crios|hijo|hija|bebe|barba|caballero|caballeros|hombre|hombres|novia|novias|boda|mechas|balayage|keratina|alisado|permanente|recogido|unas|depil\w*|tratamiento|maquillaje|servicio|servicios) /.test(t)) {
+      var cuando = / (cuando|horario|abr\w*|hoy|manana|sabado|dia|dias) /.test(t);
+      return R('Si hacen eso y cómo lo trabajan te lo dicen en el salón: en esta web todavía no está la lista de servicios, y no quiero decirte algo que no sé. Llama al *' + TEL + '* y pregunta.' + (cuando ? '\n\nPara ir: ' + (ahora ? ahora + '\n\n' : '') + SEMANA : ''), [llamar]);
+    }
+
     if (/ (cita|hora|reserv|pedir|apunt|turno|hueco|disponib|libre) /.test(t) && !/( horario| abr| cierr| cerr|a que hora)/.test(t))
       return R('La cita se pide *por teléfono*, al *' + TEL + '*, cuando esté abierto. Cuéntales qué quieres hacerte y te dan hora.' + (ahora ? '\n\n' + ahora : ''), [llamar, btn('Ver el horario', 'horario')]);
 
     if (/ (horario|abr\w*|abierto|cierr\w*|cerr\w*|hoy|manana|sabado|domingo|lunes|martes|miercoles|jueves|viernes|festivo|hora de|a que hora|cuando) /.test(t)) {
-      var extra = / festivo/.test(t) ? '\n\nLos festivos, mejor llama antes de venir.' : '';
+      var extra = / (festivo|festivos|puente|navidad|nochebuena|nochevieja|diciembre|enero|agosto|vacaciones) /.test(t) ? '\n\nEsta web no tiene el calendario de festivos ni vacaciones: llama antes para confirmar si abren ese día.' : '';
       return R((ahora ? ahora + '\n\n' : '') + SEMANA + extra, [llamar]);
     }
 
@@ -128,10 +134,13 @@
     setTimeout(function () {
       esc.remove();
       var r; try { r = responder(texto); } catch (e) { r = R('Se me ha liado algo. Llama al *' + TEL + '* y te atienden.', [llamar]); }
+      // la misma respuesta dos veces seguidas: que se note que ha escuchado y ofrezca a una persona
+      if (r.texto === ultimaRespuesta) r = R('Es lo mismo que te he contestado justo arriba: no tengo más datos sobre eso. Una persona del salón te lo resuelve por teléfono, en el *' + TEL + '*.', [llamar].concat(INICIO.slice(0, 2)));
+      ultimaRespuesta = r.texto;
       pinta(r); baja(); ocupado = false;
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
   }
-  var antes = null;
+  var antes = null, ultimaRespuesta = '';
   function abrir(pregunta) {
     antes = document.activeElement;
     panel.hidden = false; if (boton) boton.setAttribute('aria-expanded', 'true');

@@ -70,3 +70,12 @@ sobre peana de nogal, una por corte (corto, bob, con flequillo, melena, ondas, r
   Solo modelos con licencia válida en la UE (TRELLIS de Microsoft, MIT). Hunyuan3D NO: su licencia excluye la UE.
 - Horario y dirección en dos tarjetas iguales; opiniones en una franja de tres partes.
 - Diálogos: cabecera con icono, el dato en grande, estado y horario de hoy en un panel, dos botones iguales. En móvil, hoja desde abajo.
+
+## Tercera vuelta (19 de diciembre de 2026, tarde)
+
+- Recorrido de arriba abajo: salón → probador → cómo pedir cita → «Cuándo estamos y dónde» (horario, botones y plano en un solo bloque) → opiniones (franja centrada) → dudas. El menú sigue ese orden.
+- Probador 3D activo para «Con flequillo» y «Melena» (TRELLIS, MIT; `assets/probador/3d/*.gltf` con su textura aparte, porque la CSP no deja cargar `blob:`).
+  El visor conserva la textura del maniquí y tiñe solo el pelo (lo cálido por encima de la base). Bob y corto salieron mal en TRELLIS y siguen con foto;
+  ondas, rizos y moño, pendientes de la cuota gratuita de Hugging Face. Proceso: `3D_probador/trellis_web.py` → `suelo.py` → `separa_textura.py`.
+- Colores con descripción en palabras («marrón rojizo»…) para quien no distingue tonos; en móvil sale debajo de la elección.
+- Animaciones: latido del punto del plano, zoom del plano al pasar, nota y estrellas de opiniones al llegar, toque al elegir corte o color, fundido del maniquí. Todo se apaga con «menos movimiento».

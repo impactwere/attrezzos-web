@@ -59,9 +59,10 @@
     <nav class="nav" aria-label="Principal">
       <a href="#salon">El salón</a>
       <a href="#probador">Probador</a>
+      <a href="#cita">Cita</a>
       <a href="#horario">Horario</a>
-      <a href="#opiniones">Opiniones</a>
       <a href="#donde">Dónde</a>
+      <a href="#opiniones">Opiniones</a>
       <a href="#dudas">Dudas</a>
     </nav>
     <div class="cab-der">
@@ -110,20 +111,6 @@
     </div>
   </section>
 
-  <section class="seccion cita" id="cita" aria-labelledby="t-cita">
-    <div class="wrap">
-      <div class="cita-cab">
-        <h2 id="t-cita">Pedir cita es una llamada</h2>
-        <a class="btn btn-acento" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Llamar al 949 20 21 68</a>
-      </div>
-      <ol class="pasos" aria-label="Cómo pedir cita">
-        <li><b>Llama</b> al <a href="tel:+34949202168" data-dialogo="llamar">949 20 21 68</a> cuando esté abierto.</li>
-        <li><b>Cuéntanos</b> qué tienes en mente: una foto en el móvil o el corte que elijas en el probador.</li>
-        <li><b>Ven</b> a la calle Jorge Luis Borges, 16, a la hora que te demos.</li>
-      </ol>
-    </div>
-  </section>
-
   <section class="seccion probador" id="probador" aria-labelledby="t-probador">
     <div class="wrap">
       <div class="sec-cab sec-cab-centro">
@@ -155,11 +142,11 @@
         <fieldset class="panel panel-color">
           <legend>Color</legend>
           <div class="lista lista-tonos">
-            <button type="button" data-tono="castano" data-nombre="Castaño" aria-pressed="true"><i class="m-castano" aria-hidden="true"></i><span>Castaño</span></button>
-            <button type="button" data-tono="negro" data-nombre="Negro" aria-pressed="false"><i class="m-negro" aria-hidden="true"></i><span>Negro</span></button>
-            <button type="button" data-tono="cobrizo" data-nombre="Cobrizo" aria-pressed="false"><i class="m-cobrizo" aria-hidden="true"></i><span>Cobrizo</span></button>
-            <button type="button" data-tono="miel" data-nombre="Rubio miel" aria-pressed="false"><i class="m-miel" aria-hidden="true"></i><span>Rubio miel</span></button>
-            <button type="button" data-tono="ceniza" data-nombre="Ceniza" aria-pressed="false"><i class="m-ceniza" aria-hidden="true"></i><span>Ceniza</span></button>
+            <button type="button" data-tono="castano" data-nombre="Castaño" aria-pressed="true"><i class="m-castano" aria-hidden="true"></i><span>Castaño<small>marrón medio</small></span></button>
+            <button type="button" data-tono="negro" data-nombre="Negro" aria-pressed="false"><i class="m-negro" aria-hidden="true"></i><span>Negro<small>casi negro, muy oscuro</small></span></button>
+            <button type="button" data-tono="cobrizo" data-nombre="Cobrizo" aria-pressed="false"><i class="m-cobrizo" aria-hidden="true"></i><span>Cobrizo<small>marrón rojizo, anaranjado</small></span></button>
+            <button type="button" data-tono="miel" data-nombre="Rubio miel" aria-pressed="false"><i class="m-miel" aria-hidden="true"></i><span>Rubio miel<small>rubio oscuro dorado</small></span></button>
+            <button type="button" data-tono="ceniza" data-nombre="Ceniza" aria-pressed="false"><i class="m-ceniza" aria-hidden="true"></i><span>Ceniza<small>rubio grisáceo, frío</small></span></button>
           </div>
           <div class="eleccion-caja">
             <p class="probador-eleccion" id="eleccion" aria-live="polite">Bob · Castaño</p>
@@ -171,54 +158,70 @@
     </div>
   </section>
 
-  <section class="seccion visita" aria-label="Horario y dirección">
-    <div class="wrap visita-in">
-      <section class="tarjeta horario" id="horario" aria-labelledby="t-horario">
-        <h2 id="t-horario">Horario</h2>
-        <p class="sec-txt">Mañanas y tardes de lunes a viernes, y el sábado por la mañana. Los festivos, mejor llama antes de venir.</p>
-        <table class="tabla-horario" id="tablaHorario">
-          <caption class="solo-lector">Horario de apertura de Attrezzo'S</caption>
-          <tbody>
-            <tr data-dia="1"><th scope="row">Lunes</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
-            <tr data-dia="2"><th scope="row">Martes</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
-            <tr data-dia="3"><th scope="row">Miércoles</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
-            <tr data-dia="4"><th scope="row">Jueves</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
-            <tr data-dia="5"><th scope="row">Viernes</th><td>9:30–14:00 <span>·</span> 15:30–20:00</td></tr>
-            <tr data-dia="6"><th scope="row">Sábado</th><td>9:00–13:30</td></tr>
-            <tr data-dia="0" class="cerrado"><th scope="row">Domingo</th><td>Cerrado</td></tr>
-          </tbody>
-        </table>
-      </section>
-      <section class="tarjeta donde" id="donde" aria-labelledby="t-donde">
-        <h2 id="t-donde">C. de Jorge Luis Borges, 16</h2>
-        <p class="sec-txt"><span class="direccion">19004 Guadalajara.</span> Un local de esquina, oscuro, con persiana metálica y el rótulo «Peluquería», junto a los soportales de ladrillo rojo.</p>
-        <figure class="mapa" id="mapa">
-          <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa" aria-label="Attrezzo'S: Abrir en Google Maps (se abre en otra pestaña)">
-            <img src="assets/img/mapa.webp" alt="" width="1200" height="720" loading="lazy">
-            <span class="mapa-pin" aria-hidden="true"><svg><use href="#i-pin"/></svg><b>Attrezzo'S</b></span>
-            <span class="mapa-abrir" aria-hidden="true">Abrir en Google Maps <svg><use href="#i-fuera"/></svg></span>
-          </a>
-          <figcaption>Plano: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL). Al pulsarlo se abre Google Maps en otra pestaña.</figcaption>
-        </figure>
-        <div class="acciones">
-          <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
-          <a class="btn btn-linea" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>949 20 21 68</a>
+  <section class="seccion cita" id="cita" aria-labelledby="t-cita">
+    <div class="wrap">
+      <div class="cita-cab">
+        <h2 id="t-cita">Pedir cita es una llamada</h2>
+        <a class="btn btn-acento" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Llamar al 949 20 21 68</a>
+      </div>
+      <ol class="pasos" aria-label="Cómo pedir cita">
+        <li><b>Llama</b> al <a href="tel:+34949202168" data-dialogo="llamar">949 20 21 68</a> cuando esté abierto.</li>
+        <li><b>Cuéntanos</b> qué tienes en mente: una foto en el móvil o el corte que elijas en el probador.</li>
+        <li><b>Ven</b> a la calle Jorge Luis Borges, 16, a la hora que te demos.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion visita" id="visita" aria-labelledby="t-visita">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2 id="t-visita">Cuándo estamos y dónde</h2>
+        <p class="sec-txt">Mañanas y tardes de lunes a viernes y el sábado por la mañana, en un local de esquina junto a los soportales de ladrillo rojo. Los festivos, mejor llama antes de venir.</p>
+      </div>
+      <div class="visita-caja">
+        <div class="visita-horario" id="horario">
+          <h3 class="visita-titulo"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>Horario</h3>
+          <p class="estado visita-estado" data-estado><i aria-hidden="true"></i><span></span></p>
+          <table class="tabla-horario" id="tablaHorario">
+            <caption class="solo-lector">Horario de apertura de Attrezzo'S</caption>
+            <tbody>
+              <tr data-dia="1"><th scope="row">Lunes</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
+              <tr data-dia="2"><th scope="row">Martes</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
+              <tr data-dia="3"><th scope="row">Miércoles</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
+              <tr data-dia="4"><th scope="row">Jueves</th><td>10:00–14:00 <span>·</span> 15:30–20:00</td></tr>
+              <tr data-dia="5"><th scope="row">Viernes</th><td>9:30–14:00 <span>·</span> 15:30–20:00</td></tr>
+              <tr data-dia="6"><th scope="row">Sábado</th><td>9:00–13:30</td></tr>
+              <tr data-dia="0" class="cerrado"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+          <div class="visita-acc">
+            <a class="btn btn-acento" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+            <a class="btn btn-linea" href="tel:+34949202168" data-dialogo="llamar"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Llamar al 949 20 21 68</a>
+          </div>
         </div>
-      </section>
+        <div class="visita-donde" id="donde">
+          <h3 class="visita-titulo"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>C. de Jorge Luis Borges, 16 <span class="direccion">19004 Guadalajara</span></h3>
+          <figure class="mapa" id="mapa">
+            <a class="mapa-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer" data-dialogo="mapa" aria-label="Attrezzo'S: Abrir en Google Maps (se abre en otra pestaña)">
+              <img src="assets/img/mapa.webp" alt="" width="1200" height="720" loading="lazy">
+              <span class="mapa-pin" aria-hidden="true"><b>Attrezzo'S</b><span class="mapa-punto"><svg><use href="#i-pin"/></svg></span></span>
+              <span class="mapa-abrir" aria-hidden="true"><svg><use href="#i-fuera"/></svg>Abrir en Google Maps</span>
+            </a>
+            <figcaption>Plano: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL). Al pulsarlo se abre Google Maps en otra pestaña.</figcaption>
+          </figure>
+          <p class="visita-pista">Busca un local oscuro con persiana metálica y el rótulo «Peluquería».</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="seccion opiniones" id="opiniones" aria-labelledby="t-opiniones">
     <div class="wrap opiniones-in">
-      <div class="opiniones-nota">
-        <h2 id="t-opiniones" class="nota-grande">4,6 <span>de 5 en Google</span></h2>
-        <p class="estrellas estrellas-xl" aria-hidden="true"><span class="estrellas-llenas"></span></p>
-      </div>
-      <div class="opiniones-txt">
-        <p class="sec-txt">Es la nota media de <strong>88 reseñas</strong> de clientes. Léelas allí, o deja la tuya si ya has venido.</p>
-        <p class="nota-fuente">Nota y número de reseñas tal como los publica Google a 18 de diciembre de 2026. Son opiniones escritas en Google: ImpactWere no las ha redactado, elegido ni comprobado.</p>
-      </div>
+      <h2 id="t-opiniones" class="nota-grande">4,6 <span>de 5 en Google</span></h2>
+      <p class="estrellas estrellas-xl" aria-hidden="true"><span class="estrellas-llenas"></span></p>
+      <p class="sec-txt">Es la nota media de <strong>88 reseñas</strong> de clientes. Léelas allí o, si ya has venido, deja la tuya.</p>
       <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Attrezzo%27S%20peluquer%C3%ADa%2C%20Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara" target="_blank" rel="noopener noreferrer">Leer las reseñas en Google <svg class="ico" aria-hidden="true"><use href="#i-fuera"/></svg></a>
+      <p class="nota-fuente">Nota y número de reseñas tal como los publica Google a 18 de diciembre de 2026. Son opiniones escritas en Google: ImpactWere no las ha redactado, elegido ni comprobado.</p>
     </div>
   </section>
 

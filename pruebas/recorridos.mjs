@@ -100,7 +100,7 @@ const PERSONAS = {
     // no se pulsa de verdad (abriría Google desde la prueba): se mira que todo el plano, el marcador y el botón son el enlace
     ok(await p.evaluate(() => { const r = document.querySelector('.mapa-enlace img').getBoundingClientRect(), a = document.querySelector('.mapa-enlace'); return [[.5, .5], [.1, .15], [.9, .85], [.5, .3]].every(([x, y]) => a.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y))); }), 'pulse donde pulse en el plano, abre Google Maps');
     ok(await p.evaluate(() => document.cookie === '' && localStorage.length === 0 && sessionStorage.length === 0), 'la página no guarda cookies ni nada en el navegador');
-    const llegar = await p.$eval('#donde a.btn-acento', (e) => e.href);
+    const llegar = await p.$eval('.visita-acc a.btn-acento', (e) => e.href);
     ok(/destination=Calle%20de%20Jorge%20Luis%20Borges%2016%2C%2019004%20Guadalajara/.test(llegar), '«Cómo llegar» lleva a la dirección exacta');
     ok(await cabe(p), 'nada se sale a lo ancho');
     await foto(p, 'mapa');

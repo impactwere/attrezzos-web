@@ -1,7 +1,7 @@
 /* Attrezzo'S · maniquí en 3D del probador de cortes.
    Se carga solo cuando el probador se acerca a la pantalla. Usa three.js (vendor/three, licencia MIT) y los modelos de
    assets/probador/3d/ que aparecen en modelos.json; los cortes que no tienen modelo siguen con su foto.
-   Cada modelo trae tres materiales por nombre: «pelo» (cambia de color), «ceramica» y «madera».
+   Un modelo trae su textura (TRELLIS: se tiñe solo el pelo) o tres materiales por nombre: «pelo», «ceramica» y «madera».
    No usa la cámara, no envía nada y no guarda nada. */
 import * as THREE from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
@@ -64,9 +64,33 @@ async function arranca() {
   const cache = new Map();
   let actual = null, pedido = 0, ultimoToque = 0, giroExtra = 0;
 
+  // Modelos con su textura real (TRELLIS): se conserva la foto del maniquí y solo se tiñe lo oscuro por encima de la base (el pelo)
+  const uTono = { value: new THREE.Color(TONOS.castano) };
+  function conTextura(mapa) {
+    const m = new THREE.MeshPhysicalMaterial({ map: mapa, roughness: 0.52, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color('#f2d2b0') });
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uTono = uTono;
+      sh.vertexShader = 'varying float vAlto;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vAlto = position.y;');
+      sh.fragmentShader = 'uniform vec3 uTono;\nvarying float vAlto;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  {
+    vec3 c = diffuseColor.rgb;
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    float s = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+    float calido = (c.r - c.b) / max(c.r, 0.0001);
+    float m = smoothstep(0.3, 0.42, calido);
+    m *= smoothstep(0.085, 0.11, vAlto);
+    float ref = dot(vec3(0.105, 0.039, 0.016), vec3(0.2126, 0.7152, 0.0722));
+    vec3 t = clamp(uTono * pow(l / ref, 0.55), 0.0, 1.0);
+    diffuseColor.rgb = mix(c, t, m);
+  }`);
+    };
+    return m;
+  }
+
   function prepara(raiz) {
     raiz.traverse((o) => {
       if (!o.isMesh) return;
+      if (o.material && o.material.map) { o.material = conTextura(o.material.map); raiz.userData.textura = true; return; }
       const n = (o.material && o.material.name || '').toLowerCase();
       o.material = n.includes('pelo') ? mats.pelo : n.includes('madera') ? mats.madera : mats.ceramica;
     });
@@ -79,11 +103,14 @@ async function arranca() {
     const yo = ++pedido;
     let raiz = cache.get(corte);
     if (!raiz) {
-      try { raiz = prepara((await cargador.loadAsync(`assets/probador/3d/${corte}.glb`)).scene); } catch (_) { return; }
+      try { raiz = prepara((await cargador.loadAsync(`assets/probador/3d/${corte}.gltf`)).scene); } catch (_) { return; }
+      // los de TRELLIS ya miran a la cámara (el pivote está girado para los de materiales por nombre)
+      if (raiz.userData.textura) { raiz.rotation.y = Math.PI; raiz.scale.setScalar(0.92); }
       cache.set(corte, raiz);
     }
     if (yo !== pedido) return;
     if (actual) pivote.remove(actual);
+    if (actual !== raiz) { pivote.rotation.y = Math.PI; giroExtra = 0; ultimoToque = performance.now(); }
     actual = raiz; pivote.add(raiz);
     lienzo.hidden = false; mandos.hidden = false; marco.classList.add('en-3d');
     lienzo.setAttribute('aria-label', `Maniquí en 3D peinado: ${(nombre || corte).toLowerCase()}, color ${(color || tono).toLowerCase()}. Arrastra para girarlo.`);
@@ -105,7 +132,7 @@ async function arranca() {
   function cuadro(t) {
     bucle = 0;
     if (!visible || lienzo.hidden) return;
-    mats.pelo.color.lerp(colorDestino, 0.12);
+    mats.pelo.color.lerp(colorDestino, 0.12); uTono.value.lerp(colorDestino, 0.12);
     if (giroExtra) { const paso = giroExtra * 0.14; pivote.rotation.y += paso; giroExtra -= paso; if (Math.abs(giroExtra) < 0.002) giroExtra = 0; }
     if (!quieto && t - ultimoToque > 3500) pivote.rotation.y += 0.0035;
     controles.update();
