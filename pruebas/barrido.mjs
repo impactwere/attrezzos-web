@@ -3,7 +3,7 @@
 // pantalla, imágenes rotas, botones demasiado pequeños para el dedo, letra diminuta y texto cortado.
 // Con AXE=<ruta a axe.min.js> pasa además la auditoría de accesibilidad (contraste, nombres, roles…).
 //   CHROME=<chrome.exe> [AXE=<axe.min.js>] node pruebas/barrido.mjs http://127.0.0.1:8792 [--paginas a,b] [--anchos 390,1366] [--fotos carpeta]
-// Nada sale a internet salvo las letras y three.js: lo demás (formularios, analíticas…) se corta.
+// Nada sale a internet salvo las letras: lo demás (formularios, analíticas…) se corta.
 // Vale para cualquier web: las páginas las saca de los .html de la carpeta (o de --paginas).
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';

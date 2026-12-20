@@ -93,9 +93,9 @@ if (listaGit.some((x) => /(^|\/)\.env($|\.)/.test(x))) mal('hay un .env en el re
 }
 
 // ---------- 3c. librerías publicadas que no se usan (el protocolo pide quitarlas) ----------
-if (listaGit.some((x) => x.startsWith('vendor/three/'))) {
-  let modelos = []; try { modelos = JSON.parse(fs.readFileSync(path.join(RAIZ, 'assets/probador/3d/modelos.json'), 'utf8')); } catch { /* sin lista */ }
-  if (!modelos.length) aviso('vendor/three y js/probador3d.js se publican pero ningún corte tiene modelo 3D: si no se va a usar pronto, quitarlos');
+{   // cada archivo de vendor/ tiene que estar enlazado desde alguna página, script o estilo propio
+  const propio = listaGit.filter((x) => /\.(html|js|css)$/.test(x) && !x.startsWith('vendor/')).map((x) => fs.readFileSync(path.join(RAIZ, x), 'utf8')).join('\n');
+  for (const v of listaGit.filter((x) => x.startsWith('vendor/') && !/LICENSE|\.txt$/.test(x))) if (!propio.includes(path.basename(v))) aviso(`${v} se publica y nada lo usa: quitarlo`);
 }
 
 // ---------- 4. lo interno no se publica ----------

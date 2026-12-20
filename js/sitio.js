@@ -1,7 +1,6 @@
 /* Attrezzo'S: «abierto ahora» según el horario, diálogos previos de llamar y de cómo llegar, probador de cortes y «Sobre esta página». */
 (function () {
   'use strict';
-  var BASE_JS = (document.currentScript && document.currentScript.src) || location.href;
 
   /* Horario: día de la semana (0 = domingo) → tramos en minutos desde las 0:00. Si cambia, cambiar también la tabla y el JSON-LD de index.html. */
   var H = function (h, m) { return h * 60 + m; };
@@ -161,7 +160,6 @@
         if (d) { var sm = document.createElement('small'); sm.textContent = d.textContent; txt.appendChild(sm); }
       }
       document.dispatchEvent(new CustomEvent('attrezzo:probador', { detail: { corte: corte, tono: tono, nombre: n, color: c } }));
-      if (marco.classList.contains('en-3d') && window.attrezzo3d && window.attrezzo3d.tiene(corte)) { img.src = src; return; }
       marco.classList.add('cambia');
       var pre = new Image();
       pre.onload = pre.onerror = function () {
@@ -180,17 +178,6 @@
     }
     grupo('data-corte', function (v) { corte = v; });
     grupo('data-tono', function (v) { tono = v; });
-    /* El maniquí en 3D se carga solo cuando el probador se acerca a la pantalla (three.js, servido desde vendor/). */
-    var carga = function () {
-      // solo si hay algún corte con modelo 3D; si no, ni se descarga three.js
-      fetch('assets/probador/3d/modelos.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) {
-        if (Array.isArray(l) && l.length) return import(new URL('probador3d.js', BASE_JS).href);
-      }).catch(function () { /* sin 3D: se queda la foto */ });
-    };
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); carga(); } }, { rootMargin: '400px 0px' });
-      io.observe(marco);
-    } else carga();
   }
 
   pintaEstado();

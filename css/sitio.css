@@ -153,15 +153,6 @@ p { margin: 0; }
 .visor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s var(--lento), transform .45s var(--lento); }
 .visor.cambia img { opacity: .35; transform: scale(.985); }
 .visor img { transform-origin: 50% 60%; }
-.visor.en-3d canvas { animation: aparece .6s var(--lento) both; }
-@keyframes aparece { from { opacity: 0; transform: translateY(10px); } }
-.visor canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-.visor canvas:active { cursor: grabbing; }
-.visor.en-3d img { opacity: 0; pointer-events: none; }
-.visor-mandos { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: rgb(255 250 243 / .88); border: 1px solid var(--linea); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: .85rem; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
-.visor-mandos span { padding: 0 6px; }
-.visor-mandos button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--tinta); color: var(--papel); display: grid; place-items: center; cursor: pointer; }
-.visor-mandos button:hover { background: var(--acento-mas); }
 
 /* Visita: el horario y la dirección en dos tarjetas iguales */
 /* Cuándo estamos y dónde: un solo bloque, horario a la izquierda y plano a la derecha */

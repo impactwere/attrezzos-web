@@ -64,17 +64,15 @@ sobre peana de nogal, una por corte (corto, bob, con flequillo, melena, ondas, r
 - Cabecera en tres partes simétricas: logo · menú en cápsula que marca la sección visible · «Abierto/Cerrado ahora» y teléfono.
 - El salón: título y texto lado a lado y tres fotos iguales en fila. La cita: franja oscura con los tres pasos en fila.
 - Probador como estudio simétrico: cortes (con miniatura) a la izquierda, maniquí en el centro y color a la derecha.
-  El visor 3D (`js/probador3d.js`, three.js en `vendor/three`) solo se activa para los cortes que estén en
-  `assets/probador/3d/modelos.json`; si está vacío ni se descarga three.js y se ven las fotos.
-  Los modelos tienen tres materiales por nombre: `pelo`, `ceramica`, `madera` (los separa `3D_probador/modelo_web.py`).
-  Solo modelos con licencia válida en la UE (TRELLIS de Microsoft, MIT). Hunyuan3D NO: su licencia excluye la UE.
+  (Tuvo un visor 3D con three.js; se quitó del todo el 20 de diciembre: ver abajo. Si vuelve, solo modelos con licencia
+  válida en la UE: TRELLIS de Microsoft, MIT; Hunyuan3D NO, su licencia excluye la UE. Está en el historial de git.)
 - Horario y dirección en dos tarjetas iguales; opiniones en una franja de tres partes.
 - Diálogos: cabecera con icono, el dato en grande, estado y horario de hoy en un panel, dos botones iguales. En móvil, hoja desde abajo.
 
 ## Tercera vuelta (19 de diciembre de 2026, tarde)
 
 - Recorrido de arriba abajo: salón → probador → cómo pedir cita → «Cuándo estamos y dónde» (horario, botones y plano en un solo bloque) → opiniones (franja centrada) → dudas. El menú sigue ese orden.
-- El maniquí 3D (TRELLIS) se probó y se quitó: quedaba feo al lado de las fotos. `modelos.json` está vacío y el probador es solo de fotos.
+- El maniquí 3D (TRELLIS) se probó y se quitó: quedaba feo al lado de las fotos. El 20 de diciembre se borraron también `js/probador3d.js`, `vendor/three` y `assets/probador/3d/` (el protocolo de seguridad pide no publicar librerías sin usar): el probador es solo de fotos.
 - Once cortes (corto, bob, media melena, con flequillo, melena, capas largas, ondas, rizos, trenza, coleta alta, moño) en dos columnas en
   escritorio y en tira deslizable en móvil. Si alguien pregunta al asistente por un peinado («quiero una trenza cobriza»), el asistente elige
   ese corte y ese color, baja al probador y marca el botón con un pulso (`PEINADOS` y `COLORES` en `js/asistente.js`).
