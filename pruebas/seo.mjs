@@ -18,7 +18,7 @@ const h = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const cabeza = h.slice(0, h.indexOf('</head>'));
 const cuerpo = h.slice(h.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/gi, '');
 const texto = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const meta = (k) => { const m = cabeza.match(new RegExp(`<meta[^>]+(?:name|property)="${k}"[^>]+content="([^"]*)"`, 'i')); return m ? m[1].replace(/&amp;/g, '&') : null; };
+const meta = (k) => { const m = cabeza.match(new RegExp(`<meta[^>]+(?:name|property)="${k}"[^>]+content="([^"]*)"`, 'i')); return m ? m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&') : null; };
 const link = (rel) => { const m = cabeza.match(new RegExp(`<link[^>]+rel="${rel}"[^>]*href="([^"]*)"`, 'i')); return m ? m[1] : null; };
 const existe = (url) => url && url.startsWith(BASE) && fs.existsSync(path.join(RAIZ, decodeURIComponent(url.slice(BASE.length))));
 const visible = texto(cuerpo);

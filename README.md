@@ -96,6 +96,22 @@ node pruebas/seo.mjs                             (posicionamiento en Google: 50 
 CHROME=<chrome.exe> node pruebas/velocidad.mjs http://127.0.0.1:8801 --movil
 ```
 
+Antes de cada push, también las comprobaciones comunes de las webs: `node ../../../context/04_Pruebas_y_simulaciones/revisar-todo.mjs .`
+(lista de publicación, CSP y aviso, asistente, accesibilidad con axe-core y ruido visual; axe-core se instala con `npm i -g axe-core`).
+
+**Seguridad según el Protocolo de seguridad de ImpactWere** (`Recursos_ImpactWere/Documentos/seguridad.md`, niveles A y B, porque
+lleva asistente en el navegador). `pruebas/seguridad.mjs` comprueba:
+
+- En cada página, la CSP mínima completa, sin `unsafe-inline`, `unsafe-eval` ni comodines.
+- La página legal (`privacidad.html`) no ejecuta ningún script (`script-src 'none'`): el paso a https ya lo hace el servidor.
+- Las demás páginas llevan `js/marco.js` (protección contra marcos), meta referrer restrictiva y `noopener` en los enlaces a otra pestaña.
+- Busca claves en todos los archivos **y en todo el historial** de git. Si `gitleaks` está instalado, lo pasa también; el protocolo
+  lo pide antes de publicar.
+- Si algún script guarda algo en el navegador, `privacidad.html` debe tener la tabla de lo que se guarda.
+- Avisa de las librerías que se publican sin usarse.
+- Con la dirección: los archivos internos dan 404 (también `DESIGN.md`, `_config.yml`, `.env` y `.git/`), una dirección inexistente
+  da 404, http lleva a https desde el servidor y cada página responde con su CSP.
+
 Salen de las pruebas de impactwere.com (`Recursos_ImpactWere/WEB_impactwere.github.io/pruebas/`). Las de navegador usan el
 `puppeteer-core` de la instalación global de `hyperframes`. Nada sale a internet: el barrido corta todo lo que no es la propia web.
 

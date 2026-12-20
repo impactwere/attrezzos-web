@@ -1,7 +1,10 @@
 // Comprobaciones de seguridad de la web (sin navegador y sin dependencias).
 //   node pruebas/seguridad.mjs                      solo el código de esta carpeta
 //   node pruebas/seguridad.mjs https://impactwere.com/attrezzos-web   además, la web publicada
-// Mira: que cada página lleve la política de seguridad (CSP) y la protección contra marcos ajenos; que ningún script,
+// Sigue el Protocolo de seguridad de ImpactWere (Recursos_ImpactWere/Documentos/seguridad.md, capítulo «Seguridad de la web» y
+// anexo A, nivel A/B): CSP mínima completa en cada página y sin ejecución de scripts en la página legal, enlaces aislados,
+// claves buscadas en todo el historial, almacenamiento descrito en la privacidad y, con dirección, 404 propia y https del servidor.
+// Mira también: que cada página lleve la política de seguridad (CSP) y la protección contra marcos ajenos; que ningún script,
 // hoja de estilos o importmap venga de un servidor que no sea el nuestro (las letras también van en fonts/); que no haya claves en
 // ningún archivo del repositorio; que lo interno (.md, .py, .mjs…) esté en el exclude de _config.yml para no publicarse;
 // y, con una dirección, que lo interno dé 404, que las páginas y security.txt respondan y que http lleve a https.
@@ -13,6 +16,10 @@ import { execSync } from 'node:child_process';
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const URL_WEB = (process.argv[2] || '').replace(/\/$/, '');
 const fallos = []; const mal = (m) => fallos.push(m);
+const avisos = []; const aviso = (m) => avisos.push(m);
+const LEGALES = new Set(['privacidad.html']);   // páginas legales: no necesitan código, así que la CSP prohíbe todo script
+// CSP mínima del protocolo (form-action: 'none' es aún más estricto que 'self' y vale, porque la web no tiene formularios)
+const CSP_MINIMA = [/default-src 'self'/, /img-src 'self' data:/, /style-src 'self'/, /font-src 'self'/, /connect-src 'self'/, /frame-src 'none'/, /object-src 'none'/, /base-uri 'self'/, /form-action '(self|none)'/, /upgrade-insecure-requests/];
 const HOSTS_PERMITIDOS = /^$/;   // ninguno: ni Google Fonts (enviaba la IP del visitante a Google; ahora van en fuentes-web/)
 
 // ---------- 1. páginas: CSP, marcos y recursos de fuera ----------
@@ -22,7 +29,18 @@ for (const f of paginas) {
   if (/http-equiv="refresh"/i.test(h) && h.length < 3000) continue;           // contacto.html: solo redirige
   if (!/http-equiv="Content-Security-Policy"/i.test(h)) mal(`${f}: sin la política de seguridad (CSP) de partes/cabeza.html`);
   if (/@@[A-Z]+@@/.test(h)) mal(`${f}: tiene un dato sin rellenar (@@…@@)`);
-  if (!/<script src="js\/marco\.js"><\/script>/.test(h.slice(0, h.indexOf('</head>')))) mal(`${f}: sin js/marco.js en la cabeza (protección contra marcos ajenos)`);
+  const csp = (h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/i) || [, ''])[1];
+  for (const d of CSP_MINIMA) if (!d.test(csp)) mal(`${f}: a la CSP le falta ${d.source.replace(/\\/g, '')} (mínimo del protocolo de seguridad)`);
+  if (/unsafe-inline|unsafe-eval|\*/.test(csp)) mal(`${f}: la CSP lleva 'unsafe-inline', 'unsafe-eval' o un comodín`);
+  if (LEGALES.has(f)) {
+    if (!/script-src 'none'/.test(csp)) mal(`${f}: es una página legal: su CSP debe llevar script-src 'none'`);
+    if (/<script\b/i.test(h)) mal(`${f}: es una página legal y carga scripts`);
+  } else {
+    if (!/script-src 'self'/.test(csp)) mal(`${f}: la CSP debe llevar script-src 'self'`);
+    if (!/<script src="js\/marco\.js"><\/script>/.test(h.slice(0, h.indexOf('</head>')))) mal(`${f}: sin js/marco.js en la cabeza (protección contra marcos ajenos)`);
+  }
+  if (!/<meta name="referrer" content="(strict-origin-when-cross-origin|no-referrer|same-origin|strict-origin)">/.test(h)) mal(`${f}: falta la política de referencia restrictiva (meta referrer)`);
+  for (const m of h.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) if (!/rel="[^"]*noopener/.test(m[0])) mal(`${f}: enlace a otra pestaña sin rel="noopener": ${m[0].slice(0, 80)}`);
   if (!/name="robots" content="noindex/.test(h)) mal(`${f}: una propuesta lleva noindex`);
   for (const ancla of ['privacidad', 'cookies', 'aviso']) if (!h.includes(`https://impactwere.com/legal.html#${ancla}`)) mal(`${f}: falta el enlace a impactwere.com/legal.html#${ancla}`);
   if (!/Propuesta de web de <strong>ImpactWere<\/strong>/.test(h)) mal(`${f}: falta el aviso de propuesta de ImpactWere arriba`);
@@ -55,6 +73,30 @@ for (const f of listaGit.filter((x) => /\.(js|mjs|cjs|html|json|md|py|txt|yml|ya
   const m = s.match(CLAVES); if (m) mal(`${f}: parece una clave (${m[0].slice(0, 12)}…)`);
 }
 if (listaGit.some((x) => /(^|\/)\.env($|\.)/.test(x))) mal('hay un .env en el repositorio');
+// en todo el historial, no solo en lo de hoy (una clave borrada sigue en los commits viejos y se da por comprometida)
+{
+  const hist = execSync("git log -p --all --no-color -- . \":(exclude)pruebas/seguridad.mjs\" \":(exclude)vendor\"", { cwd: RAIZ, encoding: 'utf8', maxBuffer: 1 << 30 });
+  const m = hist.match(CLAVES); if (m) mal(`el historial de git tiene algo que parece una clave (${m[0].slice(0, 12)}…): revócala y cámbiala`);
+  let hayGitleaks = true; try { execSync('gitleaks version', { stdio: 'pipe' }); } catch { hayGitleaks = false; }
+  if (!hayGitleaks) aviso('gitleaks no está instalado: el protocolo lo pide antes de publicar (la búsqueda de arriba no lo sustituye)');
+  else try { execSync('gitleaks git --no-banner --redact .', { cwd: RAIZ, stdio: 'pipe' }); } catch { mal('gitleaks encuentra posibles secretos: gitleaks git --redact .'); }
+}
+
+// ---------- 3b. lo que se guarda en el navegador figura en la privacidad ----------
+{
+  const js = listaGit.filter((x) => /^js\/.*\.js$/.test(x)).map((x) => fs.readFileSync(path.join(RAIZ, x), 'utf8')).join('\n');
+  const priv = fs.existsSync(path.join(RAIZ, 'privacidad.html')) ? fs.readFileSync(path.join(RAIZ, 'privacidad.html'), 'utf8') : '';
+  for (const [api, nombre] of [['localStorage', 'almacenamiento local'], ['sessionStorage', 'almacenamiento de sesión'], ['document.cookie', 'cookies'], ['indexedDB', 'base de datos del navegador']]) {
+    if (js.includes(api) && !/<table/i.test(priv)) mal(`js/ usa ${api} (${nombre}) y privacidad.html no tiene la tabla de lo que se guarda (nombre, finalidad y duración)`);
+  }
+  if (!priv) mal('falta privacidad.html (aviso legal, privacidad y lo que guarda el navegador)');
+}
+
+// ---------- 3c. librerías publicadas que no se usan (el protocolo pide quitarlas) ----------
+if (listaGit.some((x) => x.startsWith('vendor/three/'))) {
+  let modelos = []; try { modelos = JSON.parse(fs.readFileSync(path.join(RAIZ, 'assets/probador/3d/modelos.json'), 'utf8')); } catch { /* sin lista */ }
+  if (!modelos.length) aviso('vendor/three y js/probador3d.js se publican pero ningún corte tiene modelo 3D: si no se va a usar pronto, quitarlos');
+}
 
 // ---------- 4. lo interno no se publica ----------
 const cfg = fs.existsSync(path.join(RAIZ, '_config.yml')) ? fs.readFileSync(path.join(RAIZ, '_config.yml'), 'utf8') : '';
@@ -67,13 +109,19 @@ for (const f of listaGit.filter((x) => /\.(md|py|mjs|cjs|sh)$/.test(x) && !/^js\
 // ---------- 5. la web publicada ----------
 if (URL_WEB) {
   const pide = async (u, opc = {}) => { try { return await fetch(u, { redirect: 'manual', ...opc }); } catch (e) { return { status: 0, error: e.message, text: async () => '' }; } };
-  for (const f of ['CLAUDE.md', 'README.md', 'pruebas/revisar.mjs', 'pruebas/servidor.py', '.git/config']) {
+  for (const f of ['CLAUDE.md', 'README.md', 'DESIGN.md', '_config.yml', '.gitignore', '.env', 'pruebas/revisar.mjs', 'pruebas/servidor.py', '.git/config', '.git/HEAD']) {
     const r = await pide(`${URL_WEB}/${f}`); if (r.status !== 404) mal(`${URL_WEB}/${f}: responde ${r.status} (debería dar 404)`);
   }
-  for (const f of ['']) {
+  for (const f of paginas.filter((x) => x !== '404.html').map((x) => (x === 'index.html' ? '' : x))) {
     const r = await pide(`${URL_WEB}/${f}`); const h = await r.text();
     if (r.status !== 200) mal(`${URL_WEB}/${f}: responde ${r.status}`);
     else if (!/Content-Security-Policy/.test(h)) mal(`${URL_WEB}/${f}: publicada sin CSP`);
+  }
+  {   // una dirección inexistente enseña la página de error propia
+    const r = await pide(`${URL_WEB}/no-existe-${Date.now()}.html`); const h = await r.text();
+    const propia = fs.existsSync(path.join(RAIZ, '404.html')) ? (fs.readFileSync(path.join(RAIZ, '404.html'), 'utf8').match(/<title>([^<]+)<\/title>/) || [])[1] : null;
+    if (r.status !== 404) mal(`una dirección inexistente responde ${r.status} (debería ser 404)`);
+    else if (propia && !h.includes(propia)) aviso('una dirección inexistente da 404, pero no con la 404.html de esta web (en una carpeta de proyecto, GitHub enseña la del dominio)');
   }
   if (URL_WEB.startsWith('https://')) {
     const r = await pide(URL_WEB.replace('https://', 'http://') + '/');
@@ -81,9 +129,14 @@ if (URL_WEB) {
     const redirige = r.status >= 300 && r.status < 400 && /^https:/.test(r.headers.get('location') || '');
     const marco = redirige ? '' : await (await pide(`${URL_WEB}/js/marco.js`)).text();
     if (!redirige && !/location\.protocol === 'http:'[\s\S]*location\.replace\('https:\/\//.test(marco)) mal('http:// no redirige a https:// (ni el servidor ni js/marco.js)');
+    for (const f of paginas.filter((x) => LEGALES.has(x))) {   // las legales no tienen script: el https lo tiene que forzar el servidor
+      const rl = await pide(`${URL_WEB.replace('https://', 'http://')}/${f}`);
+      if (!(rl.status >= 300 && rl.status < 400 && /^https:/.test(rl.headers.get('location') || ''))) mal(`http://…/${f} no redirige a https:// desde el servidor`);
+    }
   }
 }
 
+if (avisos.length) console.log(avisos.map((m) => `aviso: ${m}`).join('\n'));
 console.log(fallos.length ? fallos.map((m) => `✗ ${m}`).join('\n') : 'Sin fallos de seguridad.');
 console.log(`\n${paginas.length} páginas · ${listaGit.length} archivos revisados${URL_WEB ? ` · web: ${URL_WEB}` : ''} · ${fallos.length} fallos`);
 process.exit(fallos.length ? 1 : 0);

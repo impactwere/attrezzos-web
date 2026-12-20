@@ -4,6 +4,8 @@ conexiones cuando una página pide muchos archivos a la vez). Si la dirección n
 """
 import functools, http.server, os, pathlib, sys
 
+PREFIJO = '/attrezzos-web/'
+
 
 class SinCache(http.server.SimpleHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
@@ -20,6 +22,13 @@ class SinCache(http.server.SimpleHTTPRequestHandler):
             if self.command != 'HEAD': self.wfile.write(cuerpo)
             return
         super().send_error(code, message, explain)
+
+    def translate_path(self, path):
+        # En GitHub Pages la web vive en /attrezzos-web/ y 404.html usa <base href="/attrezzos-web/">: aquí ese prefijo
+        # lleva a la misma carpeta, para que la 404 cargue sus estilos también en local
+        if path == PREFIJO.rstrip('/') or path.startswith(PREFIJO):
+            path = '/' + path[len(PREFIJO):]
+        return super().translate_path(path)
 
     def log_message(self, *a):
         pass
