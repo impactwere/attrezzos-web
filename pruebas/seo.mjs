@@ -100,9 +100,10 @@ if (ld) {
 
 // ---------- 6. imágenes, velocidad y peso ----------
 const imgs = [...cuerpo.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
-const primera = imgs[0] || '';
-ok(/fetchpriority="high"/.test(primera) && !/loading="lazy"/.test(primera), 'la imagen de la portada se pide la primera y sin esperar');
-ok(imgs.slice(1).every((x) => /loading="lazy"/.test(x)), 'el resto de imágenes se cargan al acercarse');
+// la portada es texto y un canvas (la melena): si algún día vuelve a llevar foto, tiene que pedirse la primera
+const enPortada = [...((cuerpo.match(/<section class="portada"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+ok(enPortada.every((x) => /fetchpriority="high"/.test(x) && !/loading="lazy"/.test(x)), 'si la portada lleva imagen, se pide la primera y sin esperar');
+ok(imgs.filter((x) => !enPortada.includes(x)).every((x) => /loading="lazy"/.test(x)), 'el resto de imágenes se cargan al acercarse');
 ok(imgs.every((x) => /\swidth="\d+"/.test(x) && /\sheight="\d+"/.test(x)), 'todas las imágenes con medidas (la página no salta)');
 ok(imgs.every((x) => /\salt="/.test(x)), 'todas las imágenes con texto alternativo');
 const pre = [...cabeza.matchAll(/<link rel="preload" href="([^"]+)" as="font" type="font\/woff2" crossorigin>/g)].map((m) => m[1]);

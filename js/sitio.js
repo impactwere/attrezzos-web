@@ -1,4 +1,4 @@
-/* Attrezzo'S: «abierto ahora» según el horario, diálogos previos de llamar y de cómo llegar, probador de cortes y «Sobre esta página». */
+/* Attrezzo'S: «abierto ahora» según el horario, diálogos previos de llamar y de cómo llegar y «Sobre esta página». */
 (function () {
   'use strict';
 
@@ -145,44 +145,8 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(hecho, function () {});
   }
 
-  /* Probador de cortes: cada corte y color es una foto ya hecha; se cambia al pulsar, sin guardar nada. */
-  function probador() {
-    var img = document.getElementById('probadorImg'), marco = document.getElementById('probadorFoto'), txt = document.getElementById('eleccion');
-    if (!img || !marco) return;
-    var corte = 'bob', tono = 'castano', pedido = 0;
-    var nombre = function (b) { return b.getAttribute('data-nombre') || b.textContent.trim(); };  // data-nombre: sin la descripción
-    function pinta() {
-      var bc = document.querySelector('[data-corte="' + corte + '"]'), bt = document.querySelector('[data-tono="' + tono + '"]');
-      var n = nombre(bc), c = nombre(bt), src = 'assets/probador/' + corte + '-' + tono + '.webp', yo = ++pedido;
-      if (txt) {
-        txt.textContent = n + ' · ' + c;
-        var d = bt.querySelector('small');  // cómo es el color en palabras (para quien no distingue bien los tonos)
-        if (d) { var sm = document.createElement('small'); sm.textContent = d.textContent; txt.appendChild(sm); }
-      }
-      document.dispatchEvent(new CustomEvent('attrezzo:probador', { detail: { corte: corte, tono: tono, nombre: n, color: c } }));
-      marco.classList.add('cambia');
-      var pre = new Image();
-      pre.onload = pre.onerror = function () {
-        if (yo !== pedido) return;
-        img.src = src; img.alt = 'Maniquí de cerámica peinado: ' + n.toLowerCase() + ', color ' + c.toLowerCase();
-        marco.classList.remove('cambia');
-      };
-      pre.src = src;
-    }
-    function grupo(attr, fija) {
-      var bs = document.querySelectorAll('[' + attr + ']');
-      for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function () {
-        for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(bs[j] === this));
-        fija(this.getAttribute(attr)); pinta();
-      });
-    }
-    grupo('data-corte', function (v) { corte = v; });
-    grupo('data-tono', function (v) { tono = v; });
-  }
-
   pintaEstado();
   dialogos();
-  probador();
   menuActivo(); animaOpiniones();
   setInterval(pintaEstado, 60000);
   cabecera();
