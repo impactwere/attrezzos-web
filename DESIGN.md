@@ -5,8 +5,8 @@ tranquilo minimalista propio de una peluquería».
 
 ## Idea
 
-Una peluquería de barrio tranquila. El pelo manda: la portada es el nombre y una melena que
-se peina y se corta. Pocos elementos, mucho aire y un solo color de acento. Nada de cejas sobre los títulos, cintas
+Una peluquería de barrio tranquila. La foto manda: la portada es un rincón del salón con luz de mañana y la pared clara a
+la izquierda para el nombre. Pocos elementos, mucho aire y un solo color de acento. Nada de cejas sobre los títulos, cintas
 en movimiento, sellos giratorios ni tarjetas decorativas.
 
 ## Colores (variables en `css/sitio.css`)
@@ -40,28 +40,16 @@ Radio de 14 px en fotos, mapa y probador; botones y chips en píldora. Secciones
 - Portada partida: el nombre grande a la izquierda y una foto alta con arco arriba a la derecha (en el móvil, la foto
   arriba). Entra **una vez** al cargar: el texto sube 14 px en escalera (80 ms) y la foto pasa de 97 % a 100 %. Sin vídeo.
 - Al pasar el ratón: las fotos se acercan un 3 %, los chips suben 1 px y los botones flotantes 2 px.
-- Probador: tijeretazo 1,25 s, tinte 1,05 s, crecer 0,9 s; todo al instante con «menos movimiento».
+- Probador: la foto se atenúa un instante mientras llega la siguiente.
 - Con «reducir movimiento» no se mueve nada y todo se ve en su estado final.
 
-## Portada: la melena
+## Probador de cortes
 
-El gesto de firma. Una melena castaña dibujada pelo a pelo en un canvas (`js/mechon.js`) cae desde arriba a la derecha del nombre: se
-peina con el cursor o el dedo y se corta al pulsar; a los 4 segundos vuelve a crecer. Es un adorno (`aria-hidden`), se para sola
-cuando nada se mueve o sale de la pantalla, y con «menos movimiento» se queda quieta. En equipos lentos baja sola a menos pelos.
-Las puntas que se ven son finas: los pelos gruesos de detrás acaban antes (si no, parece una escoba).
-
-## Probador de cortes: el espejo
-
-Un espejo con arco y marco de nogal. **La tijera** es un deslizador vertical de verdad (ratón, dedo y teclado): el hilo cruza el espejo a
-la altura real del corte y la regla de la izquierda pone cada largo donde cae. Al acortar, la tijera cruza y el pelo cortado cae;
-al alargar, crece hacia abajo. **La carta de color** son doce mechones dibujados, no redondeles; el tinte baja como una ola y se
-puede dar a todo el pelo, solo a las puntas o en mechas. El resultado se lee en una frase y se puede contar por teléfono o guardar como imagen.
-
-Fotos, no 3D: el maniquí 3D quedaba pobre. Quince fotos de IA del mismo busto de cerámica (once de Dreamina en
-`../Imágenes/dreamina/probador/` y cuatro de GPT en `../Imágenes/gpt/cortes-nuevos/`, encajadas con `../3D_probador/encaja.py`).
-`../3D_probador/laminas.py` hace de cada una una lámina de 1800 × 1200 (foto a la izquierda, máscara del pelo a la derecha) y el color lo calcula
-`js/probador.js` con WebGL (o píxel a píxel si no hay): sombra, medio y brillo de cada tono sobre la luz real del pelo.
-Sin JavaScript se ve la foto del bob castaño.
+Fotos, no 3D: el maniquí 3D quedaba pobre. Once fotos de IA (Dreamina, Seedream 5.0 Flash) del mismo busto de cerámica
+sobre peana de nogal, una por corte (corto, bob, con flequillo, melena, ondas, rizos, moño); originales en
+`../Imágenes/dreamina/probador/`. `../3D_probador/colores.py` recorta, quita el sello y la marca de agua y hace cinco colores
+(castaño, negro, cobrizo, rubio miel, ceniza) recoloreando solo el pelo: 35 WebP de 840 × 1120 en `assets/probador/`.
+`js/sitio.js` cambia la foto al pulsar y solo pide la que se elige.
 
 ## Contacto siempre a mano (memoria de webs)
 
@@ -75,8 +63,7 @@ Sin JavaScript se ve la foto del bob castaño.
 - Más compacta: secciones a `clamp(48px, 6vw, 84px)`, texto a 17 px, botones de 46 px, títulos `clamp(1.85rem, 3vw, 2.5rem)`.
 - Cabecera en tres partes simétricas: logo · menú en cápsula que marca la sección visible · «Abierto/Cerrado ahora» y teléfono.
 - El salón: título y texto lado a lado y tres fotos iguales en fila. La cita: franja oscura con los tres pasos en fila.
-- Probador (22 de diciembre): espejo con tijera a la izquierda y carta de color a la derecha; sustituye al estudio de tres columnas con tarjetas.
-- Portada (22 de diciembre): la foto baja a «El salón» y su sitio lo ocupa la melena. Pedir cita ya no son tres tarjetas: es el teléfono en grande y tres frases.
+- Probador como estudio simétrico: cortes (con miniatura) a la izquierda, maniquí en el centro y color a la derecha.
   (Tuvo un visor 3D con three.js; se quitó del todo el 20 de diciembre: ver abajo. Si vuelve, solo modelos con licencia
   válida en la UE: TRELLIS de Microsoft, MIT; Hunyuan3D NO, su licencia excluye la UE. Está en el historial de git.)
 - Horario y dirección en dos tarjetas iguales; opiniones en una franja de tres partes.

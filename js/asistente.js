@@ -19,13 +19,13 @@
 
   // Peinados del probador: si preguntas por uno, te lleva al probador con él marcado (el orden importa: lo más concreto antes)
   var PEINADOS = [
-    ['rizocorto', /rizos? cortos?|rizo corto|afro/], ['semi', /semi ?r?recogid|media coleta/], ['recogido', /recogid|mono bajo|de invitada|chignon/],
-    ['cortina', /cortina|flequillo abierto/], ['lob', / lob |media melena|long bob/], ['bob', / bob |melena corta|carre/],
+    ['rizo-corto', /rizos? cortos?|rizo corto/], ['semirrecogido', /semi ?recogid|media coleta/], ['recogido', /recogid|mono bajo|de invitada|chignon/],
+    ['capas', /cortina|flequillo abierto/], ['lob', / lob |media melena|long bob/], ['bob', / bob |melena corta|carre/],
     ['asimetrico', /asimetric/], ['pixie', /pixie|garcon/], ['shag', /shag|desfilad|lobo|mullet/], ['capas', /capas|escalad|degradad/],
     ['coleta', /coleta|ponytail/], ['trenza', /trenz/], ['liso', / lis[oa]s? |alisad|planchad/], ['flequillo', /flequillo/],
     ['melena', /melena|pelo largo|largo/], ['ondas', /ondas|ondulad|surfer/], ['rizos', /rizo|rizad|afro/], ['mono', / mono | monos |mono alto|tomate/], ['corto', /corto|cortito/]
   ];
-  var COLORES = [['caoba', /caoba|vino|borgona/], ['cobrizo', /cobriz|pelirroj|rojiz/], ['platino', /platin|rubi[oa] blanc/], ['claro', /rubi[oa] clar/], ['ceniza', /ceniza/], ['gris', / gris|canas|canos|plata/], ['rosa', / ros[ao]/], ['miel', /miel|rubi|dorad/], ['negro', /negr[oa]|moren[oa] oscur/], ['oscuro', /castan[oa] oscur|marron oscur/], ['avellana', /avellana|castan[oa] clar|marron clar/], ['castano', /castan|marron/]];
+  var COLORES = [['cobrizo', /cobriz|pelirroj|rojiz|caoba/], ['miel', /miel|rubi|dorad/], ['ceniza', /ceniza|gris|plat/], ['negro', /negr[oa]|moren[oa] oscur/], ['castano', /castan|marron/]];
   function peinadoDe(t) {
     for (var i = 0; i < PEINADOS.length; i++) if (PEINADOS[i][1].test(t) && document.querySelector('[data-corte="' + PEINADOS[i][0] + '"]')) return PEINADOS[i][0];
     return null;

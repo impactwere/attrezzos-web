@@ -10,7 +10,7 @@ Propuesta de ImpactWere para la **Peluquería Attrezzo'S** (C. de Jorge Luis Bor
 - «El salón» (el equipo: Nuria y Raquel), «Pedir cita es una llamada» (tres pasos), horario con el día de hoy marcado,
   la valoración de Google (4,6 con 88 reseñas, con enlace y fecha; ninguna opinión copiada ni inventada), dónde estamos
   (fachada, «Cómo llegar» y un **plano** OpenStreetMap que abre Google Maps) y preguntas frecuentes (con FAQPage JSON-LD).
-- **Probador de cortes** (`#probador`): un espejo con tijera (deslizador) para elegir el largo, quince cortes y doce tonos (todo el pelo, solo puntas o mechas) que se calculan en el navegador. No usa la cámara ni fotos del
+- **Probador de cortes** (`#probador`): fotos de un maniquí con once cortes y cinco colores. No usa la cámara ni fotos del
   visitante y no guarda nada. Es una guía para hablar de ideas, **no** una lista de servicios. Detalle en `DESIGN.md`.
 - **Asistente automático** (`js/asistente.js`), abajo a la derecha: reglas fijas, sin IA ni red. Responde horario, dirección,
   teléfono, cómo pedir cita, el probador y el equipo; precios y servicios: «pregúntalo al llamar». Pedir una persona da el
@@ -72,7 +72,7 @@ Pasos:
 - **Colores y letras**: variables al principio de `css/sitio.css` (ver `DESIGN.md`). Letras (Fraunces y Source Sans 3) servidas desde
   `fuentes-web/` con su `letras-*.css`; si se cambian, poner el `<link>` de Google Fonts y lanzar
   `python Plantillas/Herramientas_comunes/fuentes_locales.py` desde la carpeta de trabajo.
-- **Cortes y colores del probador**: un corte nuevo es una foto más del mismo busto en `../Imágenes/` → `python ../3D_probador/laminas.py ../Imágenes/dreamina/probador ../Imágenes/gpt/cortes-nuevos assets/probador` (lámina con la foto y la máscara del pelo, y la miniatura), sus cuatro números en `CORTES` de `js/probador.js` y un botón `data-corte` en `index.html`. Un tono nuevo son tres colores (sombra, medio y brillo) en `TONOS` y un botón `data-tono`.
+- **Cortes y colores del probador**: un corte nuevo es una foto más en `../Imágenes/dreamina/probador/` → `python ../3D_probador/colores.py ../Imágenes/dreamina/probador assets/probador` y un chip `data-corte` en `index.html`; los tonos están en `colores.py` y en las muestras `.m-*` de `css/sitio.css`.
 - **Asistente**: respuestas en `responder()` de `js/asistente.js`. Solo con datos de la página; si cambia el horario o el teléfono, cambiarlo también ahí.
 
 ## Lo legal (propuesta publicada en nuestro dominio)

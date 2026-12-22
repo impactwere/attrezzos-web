@@ -42,8 +42,7 @@ const PERSONAS = {
   javier: ['Javier mira desde el portátil a qué hora abren el sábado y las opiniones', async (b) => {
     const p = await pestana(b, { ancho: 1366, alto: 768 });
     await abre(p);
-    await toca(p, '.nav a[href="#horario"]'); await espera(500);
-    for (let y = -1, i = 0; i < 20; i++) { const n = await p.evaluate(() => scrollY); if (n === y) break; y = n; await espera(250); } // hasta que el desplazamiento suave termine
+    await toca(p, '.nav a[href="#horario"]'); await espera(900);
     ok(await seVe(p, '#tablaHorario'), 'el menú le lleva al horario');
     const filas = await p.$$eval('#tablaHorario tr', (l) => l.map((t) => t.innerText.replace(/\s+/g, ' ').trim()));
     const esperado = ['Lunes 10:00–14:00 · 15:30–20:00', 'Martes 10:00–14:00 · 15:30–20:00', 'Miércoles 10:00–14:00 · 15:30–20:00', 'Jueves 10:00–14:00 · 15:30–20:00', 'Viernes 9:30–14:00 · 15:30–20:00', 'Sábado 9:00–13:30', 'Domingo Cerrado'];
