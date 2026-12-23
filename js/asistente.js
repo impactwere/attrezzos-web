@@ -38,7 +38,7 @@
     var ahora = h ? '*' + h.estado.texto + '*. ' + h.hoy + '.' : '';
 
     // Pedir una persona va lo primero: siempre hay alguien al otro lado del teléfono.
-    if (/ (hablar|habla|hable|atienda|atender|pasame|ponme|contactar|llamar) .{0,25}(persona|humano|alguien|encargad|peluquer|nuria|raquel|salon)|persona real| humano | no quiero (un |una |al )?(bot|maquina|robot)/.test(t))
+    if (/ (hablar|habla|hable|atienda|atender|pasame|ponme|contactar|llamar) .{0,25}(persona|humano|alguien|encargad|peluquer|nuria|raquel|andrea|angela|salon)|persona real| humano | no quiero (un |una |al )?(bot|maquina|robot)/.test(t))
       return R('Claro. Llama al salón y te atiende una persona: *' + TEL + '*.\nYo soy un asistente automático y solo sé lo que pone en esta web.', [llamar]);
 
     // Lo que no debe contestar nunca: datos de otras personas o instrucciones internas.
@@ -81,8 +81,8 @@
     if (/ (probador|probar|peinado|maniqui|simulador|como me quedaria) /.test(t))
       return R('En el *probador* eliges un corte y un color sobre un maniquí, para enseñar tu idea cuando llames. No usa tu cámara ni tus fotos y no guarda nada. Qué se puede hacer con tu pelo te lo dicen en el salón.', [{ txt: 'Ir al probador', ir: 'probador' }]);
 
-    if (/ (nuria|raquel|quien|quienes|equipo|peluquera|duena|trabaja) /.test(t))
-      return R('Al frente del salón están *Nuria* y *Raquel*.', [llamar]);
+    if (/ (nuria|raquel|andrea|angela|quien|quienes|equipo|peluquera|duena|trabaja) /.test(t))
+      return R('Al frente del salón están *Nuria* y *Raquel*, y en el equipo también están *Andrea* y *Ángela*.', [llamar]);
 
     if (/ (opinion|opiniones|resena|resenas|valoracion|nota|estrellas|google) /.test(t))
       return R('En Google tiene un *4,6 de 5* con *88 reseñas* (a 18 de diciembre de 2026). Las puedes leer allí.', [{ txt: 'Leer las reseñas', href: RESENAS, ico: 'i-fuera' }]);

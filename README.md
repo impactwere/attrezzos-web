@@ -32,6 +32,10 @@ el nombre y el cargo (por ejemplo «Estilista»). Las tarjetas se colocan solas 
 cambiar el `<span class="monograma">` por un `<img>` redondo (y pedir su permiso de imagen por escrito). Antes de publicar
 el nombre de una empleada, que el salón confirme que está de acuerdo.
 
+El apartado «Mis profesionales» (`#profesionales`) lleva las fotos de `assets/equipo/` y una ficha por persona. Por orden:
+Andrea, Nuria, Raquel y Ángela. Los textos son **provisionales** (23-12-2026): cambiar el `<p>` de cada `<li class="profesional">`. Publicar esas
+fotos exige el permiso de imagen por escrito de las cuatro.
+
 ## El plano (mapa que se ve sin cargar Google)
 
 `assets/img/mapa.webp` (1200 × 720) es una imagen fija de OpenStreetMap (licencia ODbL: la atribución tiene que seguir bajo el
