@@ -1,3 +1,5 @@
 node_modules/
 .tmp/
 .selector/
+.env*
+!.env.example
